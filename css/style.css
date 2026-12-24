@@ -90,7 +90,7 @@ body {
     aspect-ratio: 2 / 1;
     overflow: hidden;
     cursor: pointer;
-    background-image: url("./assets/cards/Frame 1.png");
+    background-image: url("../assets/fichas/fundo-card.png");
     background-size: cover;
     background-position: center;
     border-radius: 30px;
