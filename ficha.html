@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jim+Nightshade&family=New+Rocker&display=swap"
+        rel="stylesheet">
+    <title>Document</title>
+</head>
+<style>
+    /* * {
+        margin: 0;
+        padding: 0;
+    } */
+
+    :root {
+        --cor-principal: #911F1F;
+        --cor-fundo: #0c0c0c;
+        --cor-titulo: #e0e0e0;
+        --cor-subtitulo: #8c8c8c;
+        --cor-vida: #ed2e2e;
+        --cor-determinacao: #79b8ff;
+        --cor-condicao-vital: #861414;
+        --cor-condicao-mental: #3a6799;
+        --cor-botoes-status: #b4b196;
+        --cor-nome-status: #cdcdcd;
+        --cor-sigla-status: #ffffff;
+        --cor-artico-apagado: #223640;
+        --cor-fundo-principal: #0f0f0f;
+    }
+
+    body {
+        background-color: var(--cor-fundo);
+        min-height: 100dvh;
+        color: var(--cor-nome-status);
+        font-family: "New Rocker";
+    }
+
+    .secaoPrincipal {
+        background-color: var(--cor-fundo-principal);
+        border-radius: 20px;
+        outline: 5px solid var(--cor-principal);
+        aspect-ratio: 3/2;
+    }
+
+    .inputsHexarticos {
+        width: 50px;
+        height: 50px;
+        background-color: transparent;
+        border: none;
+        aspect-ratio: 1/1;
+        font-family: "New Rocker";
+        box-sizing: border-box;
+        padding: 0;
+        font-size: 32px;
+        line-height: 1;
+        text-align: center;
+    }
+
+    .pontosDeVida {
+        color: var(--cor-vida);
+        text-align: center;
+    }
+
+    .pontosDeDet {
+        color: var(--cor-determinacao);
+        text-align: center;
+    }
+
+    /* Parada pra tirar as setinhas que aparece em um input number */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    /* Outra parada pra tirar aquela caixinha laranja que fica ao redor dos inputs */
+    input:focus,
+    textarea:focus,
+    select:focus {
+        outline: none;
+    }
+</style>
+
+<body>
+    <main class="secaoPrincipal">
+
+        <div class="container_status">
+            <div class="statusPrincipais">
+                <div class="recurso-pv">
+                    <label for="pvAtual">PV: </label>
+                    <input id="pvAtual" class="inputsHexarticos pontosDeVida" type="number"> <span
+                        class="inputsHexarticos">/</span> <input id="pvMax" class="inputsHexarticos pontosDeVida"
+                        type="number">
+                </div>
+                <div class="recurso-pd">
+                    <label for="pdAtual">PD: </label>
+                    <input id="pdAtual" class="inputsHexarticos pontosDeDet" type="number"><span
+                        class="inputsHexarticos">/</span><input id="pdMax" class="inputsHexarticos pontosDeDet"
+                        type="number">
+                </div>
+            </div>
+            <div class="container_artico"></div>
+            <div class="statusSecundarios"></div>
+            <div class="container_resist"></div>
+        </div>
+    </main>
+
+
+    <script src="./js/ficha.js"></script>
+</body>
+
+
+</html>
