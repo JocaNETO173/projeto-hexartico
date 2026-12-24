@@ -30,6 +30,7 @@
         --cor-sigla-status: #ffffff;
         --cor-artico-apagado: #223640;
         --cor-fundo-principal: #0f0f0f;
+        --cor-fundo-secundario: #1D1D1D;
     }
 
     body {
@@ -46,6 +47,11 @@
         aspect-ratio: 3/2;
     }
 
+    .labelsHexarticos {
+        font-weight: bold;
+        font-size: 40px;
+    }
+
     .inputsHexarticos {
         width: 50px;
         height: 50px;
@@ -55,9 +61,30 @@
         font-family: "New Rocker";
         box-sizing: border-box;
         padding: 0;
-        font-size: 32px;
+        font-size: 40px;
         line-height: 1;
         text-align: center;
+    }
+
+    .nex-campo{
+        position: relative;
+        display: inline-block;
+        background-color: var(--cor-fundo-secundario);
+        border-radius: 5px;
+        aspect-ratio: 3/2;
+        max-width: 500px;
+    }
+
+    #NEX {
+        color: #FFF;
+        text-align: center;
+    }
+
+    .nex-campo span {
+        position: relative;
+        right: 10px;
+        font-size: 30px;
+        pointer-events: none;
     }
 
     .pontosDeVida {
@@ -87,17 +114,43 @@
 
 <body>
     <main class="secaoPrincipal">
+        <div class="container_info" style="border: dashed">
+            <div class="container_retrato">
+                <img src="" alt="retrato_personagem">
+            </div>
+
+            <div class="container_progressao">
+                <div class="container_nivel">
+
+                </div>
+                <div class="container_nex">
+                    <label class="labelsHexarticos" for="NEX" style="font-size: 20px;">NEX:</label>
+                    <div class="nex-campo">
+                        <input class="inputsHexarticos" type="number" name="NEX" id="NEX" min="0" max="99" placeholder="0"
+                            style="font-size: 30px;" >
+                            <span>%</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="container_codinome">
+                <span>Codinome:</span>
+                <span id="campoCodinome"></span>
+            </div>
+
+        </div>
 
         <div class="container_status">
             <div class="statusPrincipais">
                 <div class="recurso-pv">
-                    <label for="pvAtual">PV: </label>
+                    <label class="labelsHexarticos" for="pvAtual">PV: </label>
                     <input id="pvAtual" class="inputsHexarticos pontosDeVida" type="number"> <span
                         class="inputsHexarticos">/</span> <input id="pvMax" class="inputsHexarticos pontosDeVida"
                         type="number">
                 </div>
                 <div class="recurso-pd">
-                    <label for="pdAtual">PD: </label>
+                    <label class="labelsHexarticos" for="pdAtual">PD: </label>
                     <input id="pdAtual" class="inputsHexarticos pontosDeDet" type="number"><span
                         class="inputsHexarticos">/</span><input id="pdMax" class="inputsHexarticos pontosDeDet"
                         type="number">

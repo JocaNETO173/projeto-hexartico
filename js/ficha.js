@@ -1,7 +1,7 @@
 const fichaMock = {
   "id": "art_0154",
   "codinome": "ART_0154",
-  "retrato": "./assets/fichas/Component 1.png",
+  "retrato": "../assets/fichas/retrato-teste.png",
   "identidade": {
     "nivel": 8,
     "nome": "",
@@ -37,10 +37,7 @@ const fichaMock = {
     "metros": 9
   },
   "resistencias": [
-    "resist 1",
-    "resist 2",
-    "resist 3",
-    "resist 4"
+    { "tipo": "Frio", "valor": 5 }
   ],
   "atributos": {
     "AGI": 1,
@@ -69,7 +66,7 @@ const fichaMock = {
       "Investigação": { "treino": 0, "extra": 0 },
       "Medicina": { "treino": 0, "extra": 0 },
       "Ocultismo": { "treino": 0, "extra": 0 },
-      "Profissão": { "treino": 0, "extra": 0 },
+      "Profissão": { "especialidade": "", "treino": 0, "extra": 0 },
       "Sobrevivência": { "treino": 0, "extra": 0 },
       "Tática": { "treino": 0, "extra": 0 },
       "Tecnologia": { "treino": 0, "extra": 0 }
@@ -95,12 +92,32 @@ const pvAtual = document.getElementById("pvAtual");
 const pvMax = document.getElementById("pvMax");
 const pdAtual = document.getElementById("pdAtual");
 const pdMax = document.getElementById("pdMax");
+const campoNex = document.getElementById("NEX");
+const campoCodinome = document.getElementById("campoCodinome");
 
-function renderizarFicha(){
-    pvMax.value = fichaMock.recursos.pv.maximo;
-    pvAtual.value = fichaMock.recursos.pv.atual;
-    pdMax.value = fichaMock.recursos.pd.maximo;
-    pdAtual.value = fichaMock.recursos.pd.atual;
+function regrasNEX() {
+  campoNex.addEventListener('input', () => {
+    const max = Number(campoNex.max);
+    const min = Number(campoNex.min);
+
+    if (campoNex.value !== '' && Number(campoNex.value) > max) {
+      campoNex.value = max;
+    } else if (campoNex.value !== '' && Number(campoNex.value < min)) {
+      campoNex.value = min;
+    }
+  })
+}
+
+function renderizarFicha() {
+  pvMax.value = fichaMock.recursos.pv.maximo;
+  pvAtual.value = fichaMock.recursos.pv.atual;
+  pdMax.value = fichaMock.recursos.pd.maximo;
+  pdAtual.value = fichaMock.recursos.pd.atual;
+
+  regrasNEX()
+
+
+
 }
 
 renderizarFicha();
