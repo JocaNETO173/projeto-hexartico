@@ -4,10 +4,13 @@ const fichaMock = {
   "retrato": "../assets/fichas/retrato-teste.png",
   "identidade": {
     "nivel": 8,
-    "nome": "",
-    "sobrenome": "",
-    "classe": "",
-    "trilha": "",
+    "nome": "Nome",
+    "sobrenome": {
+      "valor": "Sobrenome",
+      "possui": true
+    },
+    "classe": "Classe",
+    "trilha": "Trilha",
     "nex": 50
   },
   "recursos": {
@@ -92,8 +95,13 @@ const pvAtual = document.getElementById("pvAtual");
 const pvMax = document.getElementById("pvMax");
 const pdAtual = document.getElementById("pdAtual");
 const pdMax = document.getElementById("pdMax");
-const campoNex = document.getElementById("NEX");
+const campoNivel = document.getElementById("campoNivel")
+const campoNex = document.getElementById("inputNex");
 const campoCodinome = document.getElementById("campoCodinome");
+const campoNome = document.getElementById("campoNome");
+const campoSobrenome = document.getElementById("campoSobrenome");
+const campoClasse = document.getElementById("campoClasse");
+const campoTrilha = document.getElementById("campoTrilha");
 
 function regrasNEX() {
   campoNex.addEventListener('input', () => {
@@ -102,17 +110,40 @@ function regrasNEX() {
 
     if (campoNex.value !== '' && Number(campoNex.value) > max) {
       campoNex.value = max;
-    } else if (campoNex.value !== '' && Number(campoNex.value < min)) {
+    } else if (campoNex.value !== '' && Number(campoNex.value) < min) {
       campoNex.value = min;
     }
   })
 }
 
+function regrasNivel() {
+  campoNivel.addEventListener('input', () => {
+    const max = Number(campoNivel.max);
+    const min = Number(campoNivel.min);
+
+    if (campoNivel.value !== '' && Number(campoNivel.value) > max) {
+      campoNivel.value = max;
+    } else if (campoNivel.value !== '' && Number(campoNivel.value) < min){
+      campoNivel.value = min;
+    }
+  })
+}
+
 function renderizarFicha() {
+  campoNivel.value = fichaMock.identidade.nivel;
+  campoNex.value = fichaMock.identidade.nex;
+
   pvMax.value = fichaMock.recursos.pv.maximo;
   pvAtual.value = fichaMock.recursos.pv.atual;
   pdMax.value = fichaMock.recursos.pd.maximo;
   pdAtual.value = fichaMock.recursos.pd.atual;
+
+  campoCodinome.innerText = fichaMock.codinome.toUpperCase().trim();
+  campoNome.innerText = fichaMock.identidade.nome;
+  campoSobrenome.innerText = fichaMock.identidade.sobrenome.valor;
+  campoSobrenome.hidden = !fichaMock.identidade.sobrenome.possui;
+  campoClasse.innerText = fichaMock.identidade.classe;
+  campoTrilha.innerText = fichaMock.identidade.trilha;
 
   regrasNEX()
 

@@ -45,6 +45,11 @@
         border-radius: 20px;
         outline: 5px solid var(--cor-principal);
         aspect-ratio: 3/2;
+
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        padding: 20px;
     }
 
     .labelsHexarticos {
@@ -69,6 +74,7 @@
     .container_personagem {
         display: flex;
         flex-direction: row;
+        align-items: center;
     }
 
     .container_retrato {
@@ -76,23 +82,93 @@
         aspect-ratio: 1/1;
         border: dashed;
         max-width: 300px
-        
     }
 
     .container_info {
         flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        gap: 20px;
+    }
+
+    .container_codinome {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .container_identificacao {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        align-content: flex-start;
+        align-items: center;
+    }
+
+    .rotuloGrande {
+        font-size: 45px;
+        color: var(--cor-titulo);
+    }
+
+    .rotuloMenor {
+        font-size: 25px;
+        color: var(--cor-subtitulo);
+    }
+
+    .container_progressao {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .container_nivel {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .circuloNivel {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 60px;
+        height: 60px;
+        aspect-ratio: 1/1;
+        flex: 0 0 60px;
+        background-color: var(--cor-fundo-secundario);
+        border-radius: 50%;
+        overflow: hidden;
+        box-sizing: border-box;
+    }
+
+    #campoNivel {
+        color: #FFF;
+    }
+
+    .container_nex {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
     }
 
     .nex-campo {
-        position: relative;
-        display: inline-block;
+        align-items: center;
+        justify-content: center;
         background-color: var(--cor-fundo-secundario);
         border-radius: 5px;
         aspect-ratio: 3/2;
         max-width: 500px;
     }
 
-    #NEX {
+    #inputNex {
         color: #FFF;
         text-align: center;
     }
@@ -104,6 +180,12 @@
         pointer-events: none;
     }
 
+    .statusPrincipais {
+        display: flex;
+        flex-direction: row;
+        gap: 170px
+    }
+
     .pontosDeVida {
         color: var(--cor-vida);
         text-align: center;
@@ -112,6 +194,28 @@
     .pontosDeDet {
         color: var(--cor-determinacao);
         text-align: center;
+    }
+
+    .ladoA {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .divisorAB {
+        height: 100%;
+        width: 3px;
+        flex: 0 0 3px;
+        background-color: var(--cor-principal);
+        border-radius: 20px;
+    }
+
+    .divisorLadoA {
+        width: 100%;
+        height: 10px;
+        flex: 0 0 10px;
+        border: solid var(--cor-principal);
+        border-radius: 20px;
     }
 
     /* Parada pra tirar as setinhas que aparece em um input number */
@@ -131,57 +235,90 @@
 
 <body>
     <main class="secaoPrincipal">
-        <div class="container_personagem">
-            <div class="container_retrato">
-                <img src="" alt="retrato_personagem">
-            </div>
-            <div class="container_info" style="border:dashed">
+        <div class="ladoA">
+            <div class="container_personagem">
+                <div class="container_retrato">
+                    <img src="" alt="retrato_personagem">
+                </div>
+                <div class="container_info" style="border:dashed">
 
-                <div class="container_progressao">
-                    <div class="container_nivel">
-
+                    <div class="container_codinome">
+                        <span>Codinome:</span>
+                        <span id="campoCodinome"></span>
                     </div>
-                    <div class="container_nex">
-                        <label class="labelsHexarticos" for="NEX" style="font-size: 20px;">NEX:</label>
-                        <div class="nex-campo">
-                            <input class="inputsHexarticos" type="number" name="NEX" id="NEX" min="0" max="99"
-                                placeholder="0" style="font-size: 30px;">
-                            <span>%</span>
+
+                    <div class="container_identificacao">
+                        <span id="campoNome" class="rotuloGrande"></span>
+                        <span id="campoSobrenome" class="rotuloMenor"></span>
+                    </div>
+
+                    <div class="container_identificacao container_classe">
+                        <span id="campoClasse" class="rotuloGrande"></span>
+                        <span id="campoTrilha" class="rotuloMenor"></span>
+                    </div>
+
+                    <div class="container_progressao" style="border: dashed;">
+                        <div class="container_nivel">
+                            <label for="campoNivel" class="labelsHexarticos" style="font-size: 25px;">Nível:</label>
+                            <div class="circuloNivel">
+                                <input type="number" name="campoNivel" id="campoNivel" class="inputsHexarticos" max="20"
+                                    min="1">
+                            </div>
+
+
                         </div>
+                        <div class="container_nex">
+                            <label class="labelsHexarticos" for="NEX" style="font-size: 20px;">NEX:</label>
+                            <div class="nex-campo">
+                                <input class="inputsHexarticos" type="number" name="inputNex" id="inputNex" min="0"
+                                    max="99" placeholder="0" style="font-size: 30px;">
+                                <span>%</span>
+                            </div>
 
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+
+
+            </div>
+
+            <div class="divisorLadoA"></div>
+
+            <div class="container_status">
+                <div class="statusPrincipais">
+                    <div class="recurso-pv">
+                        <label class="labelsHexarticos" for="pvAtual">PV: </label>
+                        <input id="pvAtual" class="inputsHexarticos pontosDeVida" type="number"> <span
+                            class="inputsHexarticos">/</span> <input id="pvMax" class="inputsHexarticos pontosDeVida"
+                            type="number">
+                    </div>
+                    <div class="recurso-pd">
+                        <label class="labelsHexarticos" for="pdAtual">PD: </label>
+                        <input id="pdAtual" class="inputsHexarticos pontosDeDet" type="number"><span
+                            class="inputsHexarticos">/</span><input id="pdMax" class="inputsHexarticos pontosDeDet"
+                            type="number">
                     </div>
                 </div>
-
-                <div class="container_codinome">
-                    <span>Codinome:</span>
-                    <span id="campoCodinome"></span>
-                </div>
-
+                <div class="container_artico"></div>
+                <div class="statusSecundarios"></div>
+                <div class="container_resist"></div>
             </div>
-
-
 
         </div>
 
-        <div class="container_status">
-            <div class="statusPrincipais">
-                <div class="recurso-pv">
-                    <label class="labelsHexarticos" for="pvAtual">PV: </label>
-                    <input id="pvAtual" class="inputsHexarticos pontosDeVida" type="number"> <span
-                        class="inputsHexarticos">/</span> <input id="pvMax" class="inputsHexarticos pontosDeVida"
-                        type="number">
-                </div>
-                <div class="recurso-pd">
-                    <label class="labelsHexarticos" for="pdAtual">PD: </label>
-                    <input id="pdAtual" class="inputsHexarticos pontosDeDet" type="number"><span
-                        class="inputsHexarticos">/</span><input id="pdMax" class="inputsHexarticos pontosDeDet"
-                        type="number">
-                </div>
-            </div>
-            <div class="container_artico"></div>
-            <div class="statusSecundarios"></div>
-            <div class="container_resist"></div>
+        <div class="divisorAB"></div>
+
+
+        <div class="ladoB">
+
+            <div class="container_atributos"></div>
+            <div class="container_pericias"></div>
         </div>
+
     </main>
 
 
