@@ -66,7 +66,24 @@
         text-align: center;
     }
 
-    .nex-campo{
+    .container_personagem {
+        display: flex;
+        flex-direction: row;
+    }
+
+    .container_retrato {
+        flex: 1;
+        aspect-ratio: 1/1;
+        border: dashed;
+        max-width: 300px
+        
+    }
+
+    .container_info {
+        flex: 1;
+    }
+
+    .nex-campo {
         position: relative;
         display: inline-block;
         background-color: var(--cor-fundo-secundario);
@@ -114,30 +131,35 @@
 
 <body>
     <main class="secaoPrincipal">
-        <div class="container_info" style="border: dashed">
+        <div class="container_personagem">
             <div class="container_retrato">
                 <img src="" alt="retrato_personagem">
             </div>
+            <div class="container_info" style="border:dashed">
 
-            <div class="container_progressao">
-                <div class="container_nivel">
+                <div class="container_progressao">
+                    <div class="container_nivel">
 
-                </div>
-                <div class="container_nex">
-                    <label class="labelsHexarticos" for="NEX" style="font-size: 20px;">NEX:</label>
-                    <div class="nex-campo">
-                        <input class="inputsHexarticos" type="number" name="NEX" id="NEX" min="0" max="99" placeholder="0"
-                            style="font-size: 30px;" >
-                            <span>%</span>
                     </div>
+                    <div class="container_nex">
+                        <label class="labelsHexarticos" for="NEX" style="font-size: 20px;">NEX:</label>
+                        <div class="nex-campo">
+                            <input class="inputsHexarticos" type="number" name="NEX" id="NEX" min="0" max="99"
+                                placeholder="0" style="font-size: 30px;">
+                            <span>%</span>
+                        </div>
 
+                    </div>
                 </div>
+
+                <div class="container_codinome">
+                    <span>Codinome:</span>
+                    <span id="campoCodinome"></span>
+                </div>
+
             </div>
 
-            <div class="container_codinome">
-                <span>Codinome:</span>
-                <span id="campoCodinome"></span>
-            </div>
+
 
         </div>
 
