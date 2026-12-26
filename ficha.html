@@ -44,7 +44,11 @@
         background-color: var(--cor-fundo-principal);
         border-radius: 20px;
         outline: 5px solid var(--cor-principal);
-        aspect-ratio: 3/2;
+        width: min(100vw, 150dvh);
+        max-width: 1200px;
+        aspect-ratio: 3 / 2;
+        height: auto;
+        box-sizing: border-box;
 
         display: flex;
         flex-direction: row;
@@ -79,9 +83,18 @@
 
     .container_retrato {
         flex: 1;
+        width: 100%;
         aspect-ratio: 1/1;
-        border: dashed;
-        max-width: 300px
+        max-width: 300px;
+        overflow: hidden;
+    }
+
+    #retrato_personagem {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
     }
 
     .container_info {
@@ -183,7 +196,8 @@
     .statusPrincipais {
         display: flex;
         flex-direction: row;
-        gap: 170px
+        justify-content: space-between;
+        align-items: center;
     }
 
     .pontosDeVida {
@@ -196,8 +210,22 @@
         text-align: center;
     }
 
+    .container_atributos {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
     .ladoA {
         display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .ladoB {
+        display: flex;
+        flex: 1;
         flex-direction: column;
         gap: 10px;
     }
@@ -211,6 +239,14 @@
     }
 
     .divisorLadoA {
+        width: 100%;
+        height: 10px;
+        flex: 0 0 10px;
+        border: solid var(--cor-principal);
+        border-radius: 20px;
+    }
+
+    .divisorLadoB {
         width: 100%;
         height: 10px;
         flex: 0 0 10px;
@@ -238,9 +274,9 @@
         <div class="ladoA">
             <div class="container_personagem">
                 <div class="container_retrato">
-                    <img src="" alt="retrato_personagem">
+                    <img id="retrato_personagem" src="" alt="retrato_personagem">
                 </div>
-                <div class="container_info" style="border:dashed">
+                <div class="container_info">
 
                     <div class="container_codinome">
                         <span>Codinome:</span>
@@ -257,7 +293,7 @@
                         <span id="campoTrilha" class="rotuloMenor"></span>
                     </div>
 
-                    <div class="container_progressao" style="border: dashed;">
+                    <div class="container_progressao">
                         <div class="container_nivel">
                             <label for="campoNivel" class="labelsHexarticos" style="font-size: 25px;">Nível:</label>
                             <div class="circuloNivel">
@@ -315,7 +351,10 @@
 
         <div class="ladoB">
 
-            <div class="container_atributos"></div>
+            <div class="container_atributos">
+                <img src="./assets/fichas/hexatributos 1.png" alt="" height="420">
+            </div>
+            <div class="divisorLadoB"></div>
             <div class="container_pericias"></div>
         </div>
 
