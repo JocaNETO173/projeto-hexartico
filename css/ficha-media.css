@@ -1,0 +1,13 @@
+@media (max-width: 1024px) {
+    .secaoPrincipal {
+        width: 100%;
+        height: auto;
+        aspect-ratio: auto;
+        flex-direction: column;
+    }
+
+    .ladoA,
+    .ladoB {
+        width: 100%;
+    }
+}

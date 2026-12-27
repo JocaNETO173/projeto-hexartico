@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="ficha-media.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jim+Nightshade&family=New+Rocker&display=swap"
@@ -38,6 +39,9 @@
         min-height: 100dvh;
         color: var(--cor-nome-status);
         font-family: "New Rocker";
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 
     .secaoPrincipal {
@@ -137,6 +141,8 @@
         justify-content: space-between;
         align-items: center;
         width: 100%;
+        flex-wrap: nowrap;
+        gap: 10px;
     }
 
     .container_nivel {
@@ -144,6 +150,7 @@
         flex-direction: row;
         gap: 10px;
         align-items: center;
+        flex: 0 0 auto;
     }
 
     .circuloNivel {
@@ -170,14 +177,18 @@
         gap: 10px;
         align-items: center;
         justify-content: center;
+        flex: 0 0 auto;
     }
 
     .nex-campo {
+        display: flex;
         align-items: center;
         justify-content: center;
         background-color: var(--cor-fundo-secundario);
         border-radius: 5px;
-        aspect-ratio: 3/2;
+        width: 80px;
+        height: 50px;
+        flex: 0 0 80px;
         max-width: 500px;
     }
 

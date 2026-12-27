@@ -1,7 +1,7 @@
 const fichaMock = {
   "id": "art_0154",
   "codinome": "ART_0154",
-  "retrato": "../assets/fichas/retrato-teste.png",
+  "retrato": "./assets/fichas/retrato-teste.png",
   "identidade": {
     "nivel": 8,
     "nome": "Nome",
@@ -124,7 +124,7 @@ function regrasNivel() {
 
     if (campoNivel.value !== '' && Number(campoNivel.value) > max) {
       campoNivel.value = max;
-    } else if (campoNivel.value !== '' && Number(campoNivel.value) < min){
+    } else if (campoNivel.value !== '' && Number(campoNivel.value) < min) {
       campoNivel.value = min;
     }
   })
@@ -147,7 +147,8 @@ function renderizarFicha() {
   campoClasse.innerText = fichaMock.identidade.classe;
   campoTrilha.innerText = fichaMock.identidade.trilha;
 
-  regrasNEX()
+  regrasNEX();
+  regrasNivel();
 
 
 
