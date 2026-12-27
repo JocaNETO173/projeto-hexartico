@@ -91,6 +91,8 @@ const fichaMock = {
   }
 }
 
+
+const abaSelect = document.getElementById("abaSelecao");
 const pvAtual = document.getElementById("pvAtual");
 const pvMax = document.getElementById("pvMax");
 const pdAtual = document.getElementById("pdAtual");
@@ -131,6 +133,7 @@ function regrasNivel() {
 }
 
 function renderizarFicha() {
+
   retratoPersona.src = fichaMock.retrato;
   campoNivel.value = fichaMock.identidade.nivel;
   campoNex.value = fichaMock.identidade.nex;

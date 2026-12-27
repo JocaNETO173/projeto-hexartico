@@ -1,4 +1,4 @@
-@media (max-width: 1024px) {
+@media (max-width: 768px) {
     .secaoPrincipal {
         width: 100%;
         height: auto;
@@ -6,8 +6,9 @@
         flex-direction: column;
     }
 
-    .ladoA,
-    .ladoB {
-        width: 100%;
+    .ladoB, .divisorAB {
+        display: none;
     }
+
+    
 }
