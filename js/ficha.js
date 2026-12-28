@@ -274,14 +274,22 @@ document.querySelectorAll(".infoBotao").forEach(botao => {
     caixaInfo.classList.add("visivel");
     caixaInfo.dataset.botao = botao.id;
 
+    const margem = 8;
+    const larguraCaixa = caixaInfo.offsetWidth;
+    const alturaCaixa = caixaInfo.offsetHeight;
+    let left;
+
     if (!telaMobile.matches) {
-      caixaInfo.style.left = `${retangulo.right + 10}px`;
+      left = retangulo.right + 10;
     } else {
-      caixaInfo.style.left = `${retangulo.left - caixaInfo.offsetWidth - 10}px`;
+      left = retangulo.left - larguraCaixa - 10;
     }
 
+    left = Math.max(margem, Math.min(left, window.innerWidth - larguraCaixa - margem));
+    const top = Math.max(margem, Math.min(retangulo.top, window.innerHeight - alturaCaixa - margem));
 
-    caixaInfo.style.top = `${retangulo.top}px`;
+    caixaInfo.style.left = `${left}px`;
+    caixaInfo.style.top = `${top}px`;
   });
 });
 

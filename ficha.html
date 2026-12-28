@@ -339,7 +339,12 @@
             border-radius: 8px;
             background: #1d1d1d;
             padding: 10px;
-            max-width: 300px;
+            box-sizing: border-box;
+            width: max-content;
+            max-width: min(300px, calc(100vw - 16px));
+            height: auto;
+            line-height: 1.25;
+            overflow-wrap: anywhere;
             color: white;
         }
 
