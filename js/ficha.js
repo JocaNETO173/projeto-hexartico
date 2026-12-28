@@ -270,7 +270,11 @@ document.querySelectorAll(".infoBotao").forEach(botao => {
       return;
     }
 
-    caixaInfo.textContent = botao.dataset.info;
+    if (botao.dataset.infoHtml) {
+      caixaInfo.innerHTML = botao.dataset.infoHtml;
+    } else {
+      caixaInfo.textContent = botao.dataset.info;
+    }
     caixaInfo.classList.add("visivel");
     caixaInfo.dataset.botao = botao.id;
 
