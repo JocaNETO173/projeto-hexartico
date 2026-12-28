@@ -1,14 +1,45 @@
 @media (max-width: 768px) {
+
     .secaoPrincipal {
-        width: 100%;
+        width: calc(100vw - 16px);
+        max-width: none;
+        min-width: 0;
         height: auto;
         aspect-ratio: auto;
         flex-direction: column;
     }
 
-    .ladoB, .divisorAB {
+    .ladoA,
+    .ladoB {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .container_personagem,
+    .container_info,
+    .container_status {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .container_progressao,
+    .statusPrincipais {
+        flex-wrap: wrap;
+    }
+
+    .ladoB,
+    .divisorAB {
         display: none;
     }
 
-    
+    #icone-atributos {
+        display: inline-block;
+    }
+
+}
+
+@media (max-width: 425px) {
+    .container_personagem {
+        flex-direction: column;
+    }
 }

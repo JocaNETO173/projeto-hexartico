@@ -43,11 +43,11 @@ const fichaMock = {
     { "tipo": "Frio", "valor": 5 }
   ],
   "atributos": {
-    "AGI": 1,
-    "FOR": 1,
-    "INT": 1,
-    "PRE": 1,
-    "VIG": 1
+    "AGI": 0,
+    "FOR": 0,
+    "INT": 0,
+    "PRE": 0,
+    "VIG": 0
   },
   "pericias": {
     "AGI": {
@@ -106,6 +106,13 @@ const campoSobrenome = document.getElementById("campoSobrenome");
 const campoClasse = document.getElementById("campoClasse");
 const campoTrilha = document.getElementById("campoTrilha");
 
+const attrAgi = document.getElementById("attr-agi");
+const attrFor = document.getElementById("attr-for");
+const attrInt = document.getElementById("attr-int");
+const attrPre = document.getElementById("attr-pre");
+const attrVig = document.getElementById("attr-vig");
+
+
 function regrasNEX() {
   campoNex.addEventListener('input', () => {
     const max = Number(campoNex.max);
@@ -149,6 +156,13 @@ function renderizarFicha() {
   campoSobrenome.hidden = !fichaMock.identidade.sobrenome.possui;
   campoClasse.innerText = fichaMock.identidade.classe;
   campoTrilha.innerText = fichaMock.identidade.trilha;
+
+  attrAgi.value = fichaMock.atributos.AGI;
+  attrFor.value = fichaMock.atributos.FOR;
+  attrInt.value = fichaMock.atributos.INT;
+  attrPre.value = fichaMock.atributos.PRE;
+  attrVig.value = fichaMock.atributos.VIG;
+  
 
   regrasNEX();
   regrasNivel();

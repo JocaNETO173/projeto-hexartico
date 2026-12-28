@@ -4,368 +4,423 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/ficha-media.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jim+Nightshade&family=New+Rocker&display=swap"
         rel="stylesheet">
     <title>Document</title>
-</head>
-<style>
-    /* * {
+
+    <style>
+        /* * {
         margin: 0;
         padding: 0;
     } */
 
-    :root {
-        --cor-principal: #911F1F;
-        --cor-fundo: #0c0c0c;
-        --cor-titulo: #e0e0e0;
-        --cor-subtitulo: #8c8c8c;
-        --cor-vida: #ed2e2e;
-        --cor-determinacao: #79b8ff;
-        --cor-condicao-vital: #861414;
-        --cor-condicao-mental: #3a6799;
-        --cor-botoes-status: #b4b196;
-        --cor-nome-status: #cdcdcd;
-        --cor-sigla-status: #ffffff;
-        --cor-artico-apagado: #223640;
-        --cor-fundo-principal: #0f0f0f;
-        --cor-fundo-secundario: #1D1D1D;
-    }
+        :root {
+            --cor-principal: #911F1F;
+            --cor-fundo: #0c0c0c;
+            --cor-titulo: #e0e0e0;
+            --cor-subtitulo: #8c8c8c;
+            --cor-vida: #ed2e2e;
+            --cor-determinacao: #79b8ff;
+            --cor-condicao-vital: #861414;
+            --cor-condicao-mental: #3a6799;
+            --cor-botoes-status: #b4b196;
+            --cor-nome-status: #cdcdcd;
+            --cor-sigla-status: #ffffff;
+            --cor-artico-apagado: #223640;
+            --cor-fundo-principal: #0f0f0f;
+            --cor-fundo-secundario: #1D1D1D;
+        }
 
-    body {
-        background-color: var(--cor-fundo);
-        min-height: 100dvh;
-        color: var(--cor-nome-status);
-        font-family: "New Rocker";
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+        body {
+            background-color: var(--cor-fundo);
+            min-height: 100dvh;
+            color: var(--cor-nome-status);
+            font-family: "New Rocker";
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-    .abaSelecao {
-        position: absolute;
-        bottom: 30px;
-        width: fit-content;
-        height: 80px;
-        box-sizing: border-box;
-        padding: 5px 20px;
+        .abaSelecao {
+            position: sticky;
+            bottom: 30px;
+            width: fit-content;
+            height: 80px;
+            box-sizing: border-box;
+            padding: 5px 20px;
 
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
 
-        background-color: rgb(255 255 255 / 0.2);
-        border: solid var(--cor-principal);
-        border-radius: 60px;
-        overflow: hidden;
-    }
+            background-color: rgb(255 255 255 / 0.2);
+            border: solid var(--cor-principal);
+            border-radius: 60px;
+            overflow: hidden;
 
-    .wrapper-icone {
-        display: inline-block;
-        transition: transform 0.5s ease, filter 0.5s ease;
-    }
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
 
-    .aba-icone {
-        width: 40px;
-        height: 40px;
-        flex: 0 0 40px;
-        background-color: white;
+        .wrapper-icone {
+            display: inline-block;
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+
+        .aba-icone {
+            width: 40px;
+            height: 40px;
+            flex: 0 0 40px;
+            background-color: white;
 
 
-        mask-size: contain;
-        mask-repeat: no-repeat;
-        mask-position: center;
+            mask-size: contain;
+            mask-repeat: no-repeat;
+            mask-position: center;
 
-        cursor: pointer;
-    }
+            cursor: pointer;
+        }
 
-    .wrapper-icone:hover {
-        transform: scale(1.3);
-        filter: drop-shadow(0 0 3px white);
+        .wrapper-icone:hover {
+            transform: scale(1.3);
+            filter: drop-shadow(0 0 3px white);
 
-    }
+        }
 
-    #aba-icone-1 {
-        mask-image: url(./assets/fichas/person-svgrepo-com.svg);
-    }
+        #icone-atributos {
+            display: none;
+        }
 
-    #aba-icone-2 {
-        mask-image: url(./assets/fichas/hexatributos.svg);
-    }
 
-    #aba-icone-3 {
-        mask-image: url(./assets/fichas/cumulative-power-generation-svgrepo-com.svg);
-    }
+        #icone-personagem>div {
+            mask-image: url(./assets/fichas/person-svgrepo-com.svg);
+        }
 
-    #aba-icone-4 {
-        mask-image: url(./assets/fichas/book-svgrepo-com.svg);
-    }
+        #icone-atributos>div {
+            mask-image: url(./assets/fichas/hexatributos.svg);
+        }
 
-    .secaoPrincipal {
-        background-color: var(--cor-fundo-principal);
-        border-radius: 20px;
-        outline: 5px solid var(--cor-principal);
-        width: min(100vw, 150dvh);
-        max-width: 1200px;
-        height: auto;
-        box-sizing: border-box;
+        #icone-poderes>div {
+            mask-image: url(./assets/fichas/cumulative-power-generation-svgrepo-com.svg);
+        }
 
-        display: flex;
-        flex-direction: row;
-        gap: 10px;
-        padding: 20px;
-    }
+        #icone-lore>div {
+            mask-image: url(./assets/fichas/book-svgrepo-com.svg);
+        }
 
-    .labelsHexarticos {
-        font-weight: bold;
-        font-size: 40px;
-    }
+        .secaoPrincipal {
+            background-color: var(--cor-fundo-principal);
+            border-radius: 20px;
+            outline: 5px solid var(--cor-principal);
+            width: min(100vw, 150dvh);
+            max-width: 1200px;
+            height: auto;
+            box-sizing: border-box;
 
-    .inputsHexarticos {
-        width: 50px;
-        height: 50px;
-        background-color: transparent;
-        border: none;
-        aspect-ratio: 1/1;
-        font-family: "New Rocker";
-        box-sizing: border-box;
-        padding: 0;
-        font-size: 40px;
-        line-height: 1;
-        text-align: center;
-    }
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            padding: 20px;
+        }
 
-    .container_personagem {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-    }
+        .labelsHexarticos {
+            font-weight: bold;
+            font-size: 40px;
+        }
 
-    .container_retrato {
-        flex: 1;
-        width: 100%;
-        aspect-ratio: 1/1;
-        max-width: 300px;
-        overflow: hidden;
-    }
+        .inputsHexarticos {
+            width: 50px;
+            height: 50px;
+            background-color: transparent;
+            border: none;
+            aspect-ratio: 1/1;
+            font-family: "New Rocker";
+            box-sizing: border-box;
+            padding: 0;
+            font-size: 40px;
+            line-height: 1;
+            text-align: center;
+        }
 
-    #retrato_personagem {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-    }
+        .container_personagem {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+        }
 
-    .container_info {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        padding: 10px;
-        gap: 20px;
-    }
+        .container_retrato {
+            flex: 1;
+            width: 100%;
+            aspect-ratio: 1/1;
+            max-width: 300px;
+            overflow: hidden;
+        }
 
-    .container_codinome {
-        display: flex;
-        flex-direction: row;
-        justify-content: flex-end;
-        align-items: center;
-        gap: 10px;
-    }
+        #retrato_personagem {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
 
-    .container_identificacao {
-        display: flex;
-        flex-direction: column;
-        flex-wrap: wrap;
-        align-content: flex-start;
-        align-items: center;
-    }
+        .container_info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            gap: 20px;
+        }
 
-    .rotuloGrande {
-        font-size: 45px;
-        color: var(--cor-titulo);
-    }
+        .container_codinome {
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+        }
 
-    .rotuloMenor {
-        font-size: 25px;
-        color: var(--cor-subtitulo);
-    }
+        .container_identificacao {
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            align-items: center;
+        }
 
-    .container_progressao {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        width: 100%;
-        flex-wrap: nowrap;
-        gap: 10px;
-    }
+        .rotuloGrande {
+            font-size: 45px;
+            color: var(--cor-titulo);
+        }
 
-    .container_nivel {
-        display: flex;
-        flex-direction: row;
-        gap: 10px;
-        align-items: center;
-        flex: 0 0 auto;
-    }
+        .rotuloMenor {
+            font-size: 25px;
+            color: var(--cor-subtitulo);
+        }
 
-    .circuloNivel {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 60px;
-        height: 60px;
-        aspect-ratio: 1/1;
-        flex: 0 0 60px;
-        background-color: var(--cor-fundo-secundario);
-        border-radius: 50%;
-        overflow: hidden;
-        box-sizing: border-box;
-    }
+        .container_progressao {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            flex-wrap: nowrap;
+            gap: 10px;
+        }
 
-    #campoNivel {
-        color: #FFF;
-    }
+        .container_nivel {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            align-items: center;
+            flex: 0 0 auto;
+        }
 
-    .container_nex {
-        display: flex;
-        flex-direction: row;
-        gap: 10px;
-        align-items: center;
-        justify-content: center;
-        flex: 0 0 auto;
-    }
+        .circuloNivel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            aspect-ratio: 1/1;
+            flex: 0 0 60px;
+            background-color: var(--cor-fundo-secundario);
+            border-radius: 50%;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
 
-    .nex-campo {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-color: var(--cor-fundo-secundario);
-        border-radius: 5px;
-        width: 80px;
-        height: 50px;
-        flex: 0 0 80px;
-        max-width: 500px;
-    }
+        #campoNivel {
+            color: #FFF;
+        }
 
-    #inputNex {
-        color: #FFF;
-        text-align: center;
-    }
+        .container_nex {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+        }
 
-    .nex-campo span {
-        position: relative;
-        right: 10px;
-        font-size: 30px;
-        pointer-events: none;
-    }
+        .nex-campo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--cor-fundo-secundario);
+            border-radius: 5px;
+            width: 80px;
+            height: 50px;
+            flex: 0 0 80px;
+            max-width: 500px;
+        }
 
-    .statusPrincipais {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-    }
+        #inputNex {
+            color: #FFF;
+            text-align: center;
+        }
 
-    .pontosDeVida {
-        color: var(--cor-vida);
-        text-align: center;
-    }
+        .nex-campo span {
+            position: relative;
+            right: 10px;
+            font-size: 30px;
+            pointer-events: none;
+        }
 
-    .pontosDeDet {
-        color: var(--cor-determinacao);
-        text-align: center;
-    }
+        .statusPrincipais {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-    .container_atributos {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+        .pontosDeVida {
+            color: var(--cor-vida);
+            text-align: center;
+        }
 
-    .ladoA {
-        display: flex;
-        flex: 1;
-        flex-direction: column;
-        gap: 10px;
-    }
+        .pontosDeDet {
+            color: var(--cor-determinacao);
+            text-align: center;
+        }
 
-    .ladoB {
-        display: flex;
-        flex: 1;
-        flex-direction: column;
-        gap: 10px;
-    }
+        .container_atributos {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            caret-color: transparent;
+        }
 
-    .divisorAB {
-        height: 100%;
-        width: 3px;
-        flex: 0 0 3px;
-        background-color: var(--cor-principal);
-        border-radius: 20px;
-    }
+        .container_atributos img {
+            width: 462px;
+            height: 420px;
+            caret-color: transparent;
+        }
 
-    .divisorLadoA {
-        width: 100%;
-        height: 10px;
-        flex: 0 0 10px;
-        border: solid var(--cor-principal);
-        border-radius: 20px;
-    }
+        .inputs-atributos {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            z-index: 1;
+            caret-color: white;
 
-    .divisorLadoB {
-        width: 100%;
-        height: 10px;
-        flex: 0 0 10px;
-        border: solid var(--cor-principal);
-        border-radius: 20px;
-    }
+        }
 
-    /* Parada pra tirar as setinhas que aparece em um input number */
-    input[type="number"]::-webkit-outer-spin-button,
-    input[type="number"]::-webkit-inner-spin-button {
-        -webkit-appearance: none;
-        margin: 0;
-    }
+        .inputs-atributos .attr {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            background-color: transparent;
+            border: none;
+            font-family: "New Rocker";
+            padding: 0;
+            font-size: 40px;
+            text-align: center;
+            color: white;
+            width: 40px;
+        }
 
-    /* Outra parada pra tirar aquela caixinha laranja que fica ao redor dos inputs */
-    input:focus,
-    textarea:focus,
-    select:focus {
-        outline: none;
-    }
-</style>
+        #attr-agi {
+            top: 83px;
+            left: 209px;
+        }
+
+        #attr-for {
+            top: 163px;
+            left: 100px;
+        }
+
+        #attr-int {
+            top: 163px;
+            left: 322px;
+        }
+
+        #attr-pre {
+            top: 295px;
+            left: 131px;
+        }
+
+        #attr-vig {
+            top: 295px;
+            left: 287px;
+        }
+
+        .ladoA {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ladoB {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .divisorAB {
+            height: 100%;
+            width: 3px;
+            flex: 0 0 3px;
+            background-color: var(--cor-principal);
+            border-radius: 20px;
+        }
+
+        .divisorLadoA {
+            width: 100%;
+            height: 10px;
+            flex: 0 0 10px;
+            border: solid var(--cor-principal);
+            border-radius: 20px;
+        }
+
+        .divisorLadoB {
+            width: 100%;
+            height: 10px;
+            flex: 0 0 10px;
+            border: solid var(--cor-principal);
+            border-radius: 20px;
+        }
+
+        /* Parada pra tirar as setinhas que aparece em um input number */
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Outra parada pra tirar aquela caixinha laranja que fica ao redor dos inputs */
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+        }
+    </style>
+    <link rel="stylesheet" href="css/ficha-media.css">
+</head>
+
 
 <body>
-    <div class="abaSelecao" id="abaSelecao">
-        <div class="wrapper-icone">
-            <div id="aba-icone-1" class="aba-icone"></div>
-        </div>
-        <div class="wrapper-icone">
-            <div id="aba-icone-2" class="aba-icone"></div>
-        </div>
-        <div class="wrapper-icone">
-            <div id="aba-icone-3" class="aba-icone"></div>
-        </div>
-        <div class="wrapper-icone">
-            <div id="aba-icone-4" class="aba-icone"></div>
-        </div>
-    </div>
+
     <main id="secaoPrincipal" class="secaoPrincipal">
         <div class="ladoA">
+            <div class="container_codinome">
+                <span>Codinome:</span>
+                <span id="campoCodinome"></span>
+            </div>
             <div class="container_personagem">
+
                 <div class="container_retrato">
                     <img id="retrato_personagem" src="" alt="retrato_personagem">
                 </div>
                 <div class="container_info">
 
-                    <div class="container_codinome">
-                        <span>Codinome:</span>
-                        <span id="campoCodinome"></span>
-                    </div>
+
 
                     <div class="container_identificacao">
                         <span id="campoNome" class="rotuloGrande"></span>
@@ -436,13 +491,34 @@
         <div class="ladoB">
 
             <div class="container_atributos">
-                <img src="./assets/fichas/hexatributos 1.png" alt="" height="420">
+                <div class="inputs-atributos">
+                    <input type="number" name="attr-agi" id="attr-agi" class="attr">
+                    <input type="number" name="attr-for" id="attr-for" class="attr">
+                    <input type="number" name="attr-int" id="attr-int" class="attr">
+                    <input type="number" name="attr-pre" id="attr-pre" class="attr">
+                    <input type="number" name="attr-vig" id="attr-vig" class="attr">
+                </div>
+                <img src="./assets/fichas/hexatributos 1.png" alt="">
             </div>
             <div class="divisorLadoB"></div>
             <div class="container_pericias"></div>
         </div>
 
     </main>
+    <div class="abaSelecao" id="abaSelecao">
+        <div id="icone-personagem" class="wrapper-icone">
+            <div class="aba-icone"></div>
+        </div>
+        <div id="icone-atributos" class="wrapper-icone">
+            <div class="aba-icone"></div>
+        </div>
+        <div id="icone-poderes" class="wrapper-icone">
+            <div class="aba-icone"></div>
+        </div>
+        <div id="icone-lore" class="wrapper-icone">
+            <div class="aba-icone"></div>
+        </div>
+    </div>
 
 
     <script src="./js/ficha.js"></script>
