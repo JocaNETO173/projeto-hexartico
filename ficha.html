@@ -37,10 +37,14 @@
         body {
             background-color: var(--cor-fundo);
             min-height: 100dvh;
+            width: 100%;
+            margin: 0;
+            box-sizing: border-box;
             color: var(--cor-nome-status);
             font-family: "New Rocker";
             display: flex;
-            justify-content: center;
+            flex-direction: column;
+            justify-content: space-evenly;
             align-items: center;
         }
 
@@ -116,7 +120,7 @@
             background-color: var(--cor-fundo-principal);
             border-radius: 20px;
             outline: 5px solid var(--cor-principal);
-            width: min(100vw, 150dvh);
+            width: min(calc(100vw - 16px), 150dvh, 1200px);
             max-width: 1200px;
             height: auto;
             box-sizing: border-box;
@@ -349,22 +353,28 @@
             left: 287px;
         }
 
-        .ladoA {
+        #idLadoA {
             display: flex;
+        }
+
+        .ladoA {
             flex: 1;
             flex-direction: column;
             gap: 10px;
         }
 
-        .ladoB {
+        #idLadoB {
             display: flex;
+        }
+
+        .ladoB {
             flex: 1;
             flex-direction: column;
             gap: 10px;
         }
 
         .divisorAB {
-            height: 100%;
+            height: auto;
             width: 3px;
             flex: 0 0 3px;
             background-color: var(--cor-principal);
@@ -408,7 +418,7 @@
 <body>
 
     <main id="secaoPrincipal" class="secaoPrincipal">
-        <div class="ladoA">
+        <div id="idLadoA" class="ladoA">
             <div class="container_codinome">
                 <span>Codinome:</span>
                 <span id="campoCodinome"></span>
@@ -488,7 +498,7 @@
         <div class="divisorAB"></div>
 
 
-        <div class="ladoB">
+        <div id="idLadoB" class="ladoB">
 
             <div class="container_atributos">
                 <div class="inputs-atributos">

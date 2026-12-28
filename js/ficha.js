@@ -112,6 +112,54 @@ const attrInt = document.getElementById("attr-int");
 const attrPre = document.getElementById("attr-pre");
 const attrVig = document.getElementById("attr-vig");
 
+const ladoA = document.getElementById('idLadoA');
+const ladoB = document.getElementById('idLadoB');
+const iconePersonagem = document.getElementById('icone-personagem');
+const iconeAtributo = document.getElementById('icone-atributos');
+
+const telaMobile = window.matchMedia('(max-width: 768px)');
+
+// Parte da aba de atribulos lá do coiso lá
+
+iconePersonagem.addEventListener('click', () => {
+  if(!telaMobile.matches){
+    mostrarPersonagemAtributo();
+  } else {
+    mostrarPersonagem();
+  }
+});
+
+function mostrarPersonagemAtributo(){
+  ladoA.style.display = 'flex';
+  ladoB.style.display = 'flex';
+  // Local reservado para esconder tela3
+  // Local reservado para esconder tela4
+}
+
+function mostrarPersonagem(){
+  ladoB.style.display = 'none';
+  ladoA.style.display = 'flex';
+  // Local reservado para esconder tela3
+  // Local reservado para esconder tela4
+}
+
+iconeAtributo.addEventListener('click', () => {
+  if (!telaMobile.matches) {
+    return;
+  }
+  mostrarAtributo();
+});
+
+function mostrarAtributo() {
+
+  ladoA.style.display = 'none';
+  ladoB.style.display = 'flex';
+  // Local reservado para esconder tela3
+  // Local reservado para esconder tela4
+
+}
+
+// ////////////////////////////////////////////////////////////
 
 function regrasNEX() {
   campoNex.addEventListener('input', () => {
@@ -162,11 +210,10 @@ function renderizarFicha() {
   attrInt.value = fichaMock.atributos.INT;
   attrPre.value = fichaMock.atributos.PRE;
   attrVig.value = fichaMock.atributos.VIG;
-  
+
 
   regrasNEX();
   regrasNivel();
-
 
 
 }

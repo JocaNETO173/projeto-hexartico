@@ -1,4 +1,10 @@
 @media (max-width: 768px) {
+    body {
+        justify-content: space-evenly;
+        gap: 16px;
+        padding: 8px 0;
+        box-sizing: border-box;
+    }
 
     .secaoPrincipal {
         width: calc(100vw - 16px);
@@ -7,6 +13,7 @@
         height: auto;
         aspect-ratio: auto;
         flex-direction: column;
+        margin: 0;
     }
 
     .ladoA,
@@ -27,7 +34,11 @@
         flex-wrap: wrap;
     }
 
-    .ladoB,
+    .container_identificacao {
+        align-content: center;
+    }
+
+    #idLadoB,
     .divisorAB {
         display: none;
     }
