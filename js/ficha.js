@@ -93,10 +93,13 @@ const fichaMock = {
 
 
 const abaSelect = document.getElementById("abaSelecao");
+
 const pvAtual = document.getElementById("pvAtual");
 const pvMax = document.getElementById("pvMax");
 const pdAtual = document.getElementById("pdAtual");
 const pdMax = document.getElementById("pdMax");
+const contArtico = document.getElementById("contArtico");
+
 const retratoPersona = document.getElementById("retrato_personagem");
 const campoNivel = document.getElementById("campoNivel")
 const campoNex = document.getElementById("inputNex");
@@ -122,21 +125,21 @@ const telaMobile = window.matchMedia('(max-width: 768px)');
 // Parte da aba de atribulos lá do coiso lá
 
 iconePersonagem.addEventListener('click', () => {
-  if(!telaMobile.matches){
+  if (!telaMobile.matches) {
     mostrarPersonagemAtributo();
   } else {
     mostrarPersonagem();
   }
 });
 
-function mostrarPersonagemAtributo(){
+function mostrarPersonagemAtributo() {
   ladoA.style.display = 'flex';
   ladoB.style.display = 'flex';
   // Local reservado para esconder tela3
   // Local reservado para esconder tela4
 }
 
-function mostrarPersonagem(){
+function mostrarPersonagem() {
   ladoB.style.display = 'none';
   ladoA.style.display = 'flex';
   // Local reservado para esconder tela3
@@ -187,6 +190,74 @@ function regrasNivel() {
   })
 }
 
+
+
+function renderizarContadorArtico() {
+  const max = fichaMock.recursos.contadorArtico.maximo;
+  contArtico.innerHTML = '';
+
+  for (let i = 0; i < max; i++) {
+    contArtico.innerHTML += `
+      <div class="wrapper-floco" data-value="${i + 1}">
+        <div class="icone-floco"></div>
+      </div>
+    `;
+  }
+}
+
+function atualizarContadorArtico(limite, classe) {
+  const icones = document.querySelectorAll('.wrapper-floco');
+
+  icones.forEach(icone => {
+    const valor = parseInt(icone.getAttribute('data-value'));
+    if (valor <= limite) {
+      icone.classList.add(classe);
+    } else {
+      icone.classList.remove(classe);
+    }
+  });
+}
+
+function configurarContadorArtico() {
+  const icones = document.querySelectorAll('.wrapper-floco');
+  let contadorAtual = Number(fichaMock.recursos.contadorArtico.atual);
+
+  icones.forEach(icone => {
+    icone.addEventListener('mouseenter', () => {
+      const valorHover = parseInt(icone.getAttribute('data-value'));
+      atualizarContadorArtico(0, 'ativo');
+      atualizarContadorArtico(valorHover, 'hover');
+    });
+
+    icone.addEventListener('click', () => {
+      const valorSelecionado = Number(icone.getAttribute('data-value'));
+
+      if (valorSelecionado === contadorAtual) {
+        contadorAtual = 0;
+      } else {
+        contadorAtual = valorSelecionado;
+      }
+
+      contArtico.setAttribute('data-contador', contadorAtual);
+      atualizarContadorArtico(contadorAtual, 'ativo');
+    });
+  });
+
+  contArtico.addEventListener('mouseleave', () => {
+    atualizarContadorArtico(0, 'hover');
+    atualizarContadorArtico(contadorAtual, 'ativo');
+  });
+
+  contArtico.setAttribute('data-contador', contadorAtual);
+  atualizarContadorArtico(contadorAtual, 'ativo');
+}
+
+
+
+
+
+
+
 function renderizarFicha() {
 
   retratoPersona.src = fichaMock.retrato;
@@ -214,8 +285,8 @@ function renderizarFicha() {
 
   regrasNEX();
   regrasNivel();
-
-
+  renderizarContadorArtico();
+  configurarContadorArtico();
 }
 
 renderizarFicha();

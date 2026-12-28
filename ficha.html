@@ -30,43 +30,44 @@
             --cor-nome-status: #cdcdcd;
             --cor-sigla-status: #ffffff;
             --cor-artico-apagado: #223640;
+            --cor-artico-aceso: #6BCEFF;
             --cor-fundo-principal: #0f0f0f;
             --cor-fundo-secundario: #1D1D1D;
         }
 
         body {
-            background-color: var(--cor-fundo);
-            min-height: 100dvh;
-            width: 100%;
-            margin: 0;
-            box-sizing: border-box;
-            color: var(--cor-nome-status);
-            font-family: "New Rocker";
             display: flex;
             flex-direction: column;
             justify-content: space-evenly;
             align-items: center;
+            box-sizing: border-box;
+            margin: 0;
+            background-color: var(--cor-fundo);
+            width: 100%;
+            min-height: 100dvh;
+            color: var(--cor-nome-status);
+            font-family: "New Rocker";
         }
 
         .abaSelecao {
-            position: sticky;
-            bottom: 30px;
-            width: fit-content;
-            height: 80px;
-            box-sizing: border-box;
-            padding: 5px 20px;
 
             display: flex;
-            align-items: center;
+            position: sticky;
+            bottom: 30px;
             justify-content: center;
+            align-items: center;
             gap: 20px;
 
-            background-color: rgb(255 255 255 / 0.2);
+            backdrop-filter: blur(10px);
+            box-sizing: border-box;
             border: solid var(--cor-principal);
             border-radius: 60px;
-            overflow: hidden;
 
-            backdrop-filter: blur(10px);
+            background-color: rgb(255 255 255 / 0.2);
+            padding: 5px 20px;
+            width: fit-content;
+            height: 80px;
+            overflow: hidden;
             -webkit-backdrop-filter: blur(10px);
         }
 
@@ -76,17 +77,17 @@
         }
 
         .aba-icone {
-            width: 40px;
-            height: 40px;
             flex: 0 0 40px;
-            background-color: white;
+            mask-position: center;
 
 
             mask-size: contain;
             mask-repeat: no-repeat;
-            mask-position: center;
 
             cursor: pointer;
+            background-color: white;
+            width: 40px;
+            height: 40px;
         }
 
         .wrapper-icone:hover {
@@ -117,18 +118,18 @@
         }
 
         .secaoPrincipal {
-            background-color: var(--cor-fundo-principal);
-            border-radius: 20px;
-            outline: 5px solid var(--cor-principal);
-            width: min(calc(100vw - 16px), 150dvh, 1200px);
-            max-width: 1200px;
-            height: auto;
-            box-sizing: border-box;
 
             display: flex;
             flex-direction: row;
             gap: 10px;
+            box-sizing: border-box;
+            outline: 5px solid var(--cor-principal);
+            border-radius: 20px;
+            background-color: var(--cor-fundo-principal);
             padding: 20px;
+            width: min(calc(100vw - 16px), 150dvh, 1200px);
+            max-width: 1200px;
+            height: auto;
         }
 
         .labelsHexarticos {
@@ -137,16 +138,16 @@
         }
 
         .inputsHexarticos {
+            box-sizing: border-box;
+            border: none;
+            background-color: transparent;
+            padding: 0;
+            aspect-ratio: 1/1;
             width: 50px;
             height: 50px;
-            background-color: transparent;
-            border: none;
-            aspect-ratio: 1/1;
-            font-family: "New Rocker";
-            box-sizing: border-box;
-            padding: 0;
             font-size: 40px;
             line-height: 1;
+            font-family: "New Rocker";
             text-align: center;
         }
 
@@ -158,8 +159,8 @@
 
         .container_retrato {
             flex: 1;
-            width: 100%;
             aspect-ratio: 1/1;
+            width: 100%;
             max-width: 300px;
             overflow: hidden;
         }
@@ -173,11 +174,11 @@
         }
 
         .container_info {
-            flex: 1;
             display: flex;
+            flex: 1;
             flex-direction: column;
-            padding: 10px;
             gap: 20px;
+            padding: 10px;
         }
 
         .container_codinome {
@@ -197,45 +198,45 @@
         }
 
         .rotuloGrande {
-            font-size: 45px;
             color: var(--cor-titulo);
+            font-size: 45px;
         }
 
         .rotuloMenor {
-            font-size: 25px;
             color: var(--cor-subtitulo);
+            font-size: 25px;
         }
 
         .container_progressao {
             display: flex;
             flex-direction: row;
+            flex-wrap: nowrap;
             justify-content: space-between;
             align-items: center;
-            width: 100%;
-            flex-wrap: nowrap;
             gap: 10px;
+            width: 100%;
         }
 
         .container_nivel {
             display: flex;
-            flex-direction: row;
-            gap: 10px;
-            align-items: center;
             flex: 0 0 auto;
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
         }
 
         .circuloNivel {
             display: flex;
-            align-items: center;
+            flex: 0 0 60px;
             justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+            border-radius: 50%;
+            background-color: var(--cor-fundo-secundario);
+            aspect-ratio: 1/1;
             width: 60px;
             height: 60px;
-            aspect-ratio: 1/1;
-            flex: 0 0 60px;
-            background-color: var(--cor-fundo-secundario);
-            border-radius: 50%;
             overflow: hidden;
-            box-sizing: border-box;
         }
 
         #campoNivel {
@@ -244,23 +245,23 @@
 
         .container_nex {
             display: flex;
-            flex-direction: row;
-            gap: 10px;
-            align-items: center;
-            justify-content: center;
             flex: 0 0 auto;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
         }
 
         .nex-campo {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: var(--cor-fundo-secundario);
-            border-radius: 5px;
-            width: 80px;
-            height: 50px;
             flex: 0 0 80px;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            background-color: var(--cor-fundo-secundario);
+            width: 80px;
             max-width: 500px;
+            height: 50px;
         }
 
         #inputNex {
@@ -271,8 +272,8 @@
         .nex-campo span {
             position: relative;
             right: 10px;
-            font-size: 30px;
             pointer-events: none;
+            font-size: 30px;
         }
 
         .statusPrincipais {
@@ -280,6 +281,12 @@
             flex-direction: row;
             justify-content: space-between;
             align-items: center;
+        }
+
+        .container_status {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
 
         .pontosDeVida {
@@ -292,9 +299,67 @@
             text-align: center;
         }
 
-        .container_atributos {
-            position: relative;
+        .container_artico {
             display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container_contadores {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            width: fit-content;
+        }
+
+        .icone-floco {
+            flex: 0 0 40px;
+
+            -webkit-mask-image: url(assets/fichas/snowflake-svgrepo-com.svg);
+            mask-image: url(assets/fichas/snowflake-svgrepo-com.svg);
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+
+
+
+            cursor: pointer;
+
+            background: var(--cor-artico-apagado);
+
+            aspect-ratio: 1/1;
+            width: 40px;
+            height: auto;
+        }
+
+        .wrapper-floco {
+            display: inline-block;
+            transition: background-color 0.2s ease, transform 0.1s ease, filter 0.3s ease;
+        }
+
+        .wrapper-floco.ativo{
+            filter: drop-shadow(0 0 5px var(--cor-artico-aceso));
+        }
+
+        .wrapper-floco.ativo .icone-floco {
+            background-color: var(--cor-artico-aceso);
+            
+        }
+
+        .wrapper-floco.hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 5px var(--cor-artico-aceso));
+        }
+
+        .wrapper-floco.hover .icone-floco {
+            background-color: var(--cor-artico-aceso);
+        }
+
+        .container_atributos {
+            display: flex;
+            position: relative;
             justify-content: center;
             align-items: center;
             caret-color: transparent;
@@ -308,9 +373,9 @@
 
         .inputs-atributos {
             position: absolute;
+            z-index: 1;
             width: 420px;
             height: 420px;
-            z-index: 1;
             caret-color: white;
 
         }
@@ -318,14 +383,14 @@
         .inputs-atributos .attr {
             position: absolute;
             transform: translate(-50%, -50%);
-            background-color: transparent;
             border: none;
-            font-family: "New Rocker";
+            background-color: transparent;
             padding: 0;
-            font-size: 40px;
-            text-align: center;
-            color: white;
             width: 40px;
+            color: white;
+            font-size: 40px;
+            font-family: "New Rocker";
+            text-align: center;
         }
 
         #attr-agi {
@@ -374,27 +439,27 @@
         }
 
         .divisorAB {
-            height: auto;
-            width: 3px;
             flex: 0 0 3px;
-            background-color: var(--cor-principal);
             border-radius: 20px;
+            background-color: var(--cor-principal);
+            width: 3px;
+            height: auto;
         }
 
         .divisorLadoA {
-            width: 100%;
-            height: 10px;
             flex: 0 0 10px;
             border: solid var(--cor-principal);
             border-radius: 20px;
+            width: 100%;
+            height: 10px;
         }
 
         .divisorLadoB {
-            width: 100%;
-            height: 10px;
             flex: 0 0 10px;
             border: solid var(--cor-principal);
             border-radius: 20px;
+            width: 100%;
+            height: 10px;
         }
 
         /* Parada pra tirar as setinhas que aparece em um input number */
@@ -453,7 +518,7 @@
 
                         </div>
                         <div class="container_nex">
-                            <label class="labelsHexarticos" for="NEX" style="font-size: 20px;">NEX:</label>
+                            <label class="labelsHexarticos" for="inputNex" style="font-size: 20px;">NEX:</label>
                             <div class="nex-campo">
                                 <input class="inputsHexarticos" type="number" name="inputNex" id="inputNex" min="0"
                                     max="99" placeholder="0" style="font-size: 30px;">
@@ -488,7 +553,13 @@
                             type="number">
                     </div>
                 </div>
-                <div class="container_artico"></div>
+                <div class="container_artico">
+                    <div class="titleArtico"><span class="labelsHexarticos">Contador Ártico</span></div>
+                    <div id="contArtico" class="container_contadores" data-contador="0">
+
+                    </div>
+
+                </div>
                 <div class="statusSecundarios"></div>
                 <div class="container_resist"></div>
             </div>

@@ -2,18 +2,18 @@
     body {
         justify-content: space-evenly;
         gap: 16px;
-        padding: 8px 0;
         box-sizing: border-box;
+        padding: 8px 0;
     }
 
     .secaoPrincipal {
-        width: calc(100vw - 16px);
-        max-width: none;
-        min-width: 0;
-        height: auto;
-        aspect-ratio: auto;
         flex-direction: column;
         margin: 0;
+        aspect-ratio: auto;
+        width: calc(100vw - 16px);
+        min-width: 0;
+        max-width: none;
+        height: auto;
     }
 
     .ladoA,
@@ -25,8 +25,8 @@
     .container_personagem,
     .container_info,
     .container_status {
-        min-width: 0;
         width: 100%;
+        min-width: 0;
     }
 
     .container_progressao,
