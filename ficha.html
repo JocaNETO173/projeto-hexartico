@@ -303,6 +303,48 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            gap: 10px;
+        }
+
+        .titleArtico {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-content: center;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .infoBotao {
+            flex: 0 0 35px;
+            -webkit-mask-image: url(assets/fichas/filled-info-svgrepo-com.svg);
+            mask-image: url(assets/fichas/filled-info-svgrepo-com.svg);
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+            -webkit-mask-size: contain;
+            mask-size: contain;
+            cursor: pointer;
+            background-color: white;
+            width: auto;
+
+            height: 35px;
+        }
+
+        .caixaInfo {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgb(0 0 0 / 40%);
+            border-radius: 8px;
+            background: #1d1d1d;
+            padding: 10px;
+            max-width: 300px;
+            color: white;
+        }
+
+        .caixaInfo.visivel {
+            display: block;
         }
 
         .container_contadores {
@@ -339,13 +381,12 @@
             transition: background-color 0.2s ease, transform 0.1s ease, filter 0.3s ease;
         }
 
-        .wrapper-floco.ativo{
+        .wrapper-floco.ativo {
             filter: drop-shadow(0 0 5px var(--cor-artico-aceso));
         }
 
         .wrapper-floco.ativo .icone-floco {
             background-color: var(--cor-artico-aceso);
-            
         }
 
         .wrapper-floco.hover {
@@ -356,6 +397,8 @@
         .wrapper-floco.hover .icone-floco {
             background-color: var(--cor-artico-aceso);
         }
+
+
 
         .container_atributos {
             display: flex;
@@ -554,7 +597,13 @@
                     </div>
                 </div>
                 <div class="container_artico">
-                    <div class="titleArtico"><span class="labelsHexarticos">Contador Ártico</span></div>
+                    <div class="titleArtico">
+                        <span class="labelsHexarticos">Contador Ártico</span>
+                        <span id="infoContador" class="infoBotao"
+                            data-info="O Contador Ártico acompanha o nível atual do personagem.">
+                        </span>
+                        <span class="caixaInfo"></span>
+                    </div>
                     <div id="contArtico" class="container_contadores" data-contador="0">
 
                     </div>

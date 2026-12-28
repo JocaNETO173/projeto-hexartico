@@ -53,4 +53,16 @@
     .container_personagem {
         flex-direction: column;
     }
+
+    .labelsHexarticos {
+        font-size: 25px;
+    }
+
+    .icone-floco {
+        width: 30px;
+    }
+
+    .infoBotao{
+        height: 25px
+    }
 }

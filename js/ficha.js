@@ -224,6 +224,8 @@ function configurarContadorArtico() {
 
   icones.forEach(icone => {
     icone.addEventListener('mouseenter', () => {
+      if (telaMobile.matches) return;
+
       const valorHover = parseInt(icone.getAttribute('data-value'));
       atualizarContadorArtico(0, 'ativo');
       atualizarContadorArtico(valorHover, 'hover');
@@ -238,12 +240,15 @@ function configurarContadorArtico() {
         contadorAtual = valorSelecionado;
       }
 
+      atualizarContadorArtico(0, 'hover');
       contArtico.setAttribute('data-contador', contadorAtual);
       atualizarContadorArtico(contadorAtual, 'ativo');
     });
   });
 
   contArtico.addEventListener('mouseleave', () => {
+    if (telaMobile.matches) return;
+
     atualizarContadorArtico(0, 'hover');
     atualizarContadorArtico(contadorAtual, 'ativo');
   });
@@ -253,7 +258,39 @@ function configurarContadorArtico() {
 }
 
 
+const caixaInfo = document.querySelector(".caixaInfo");
 
+document.querySelectorAll(".infoBotao").forEach(botao => {
+  botao.addEventListener("click", () => {
+    const retangulo = botao.getBoundingClientRect();
+    const mesmoBotao = caixaInfo.dataset.botao === botao.id;
+
+    if (caixaInfo.classList.contains("visivel") && mesmoBotao) {
+      caixaInfo.classList.remove("visivel");
+      return;
+    }
+
+    caixaInfo.textContent = botao.dataset.info;
+    caixaInfo.classList.add("visivel");
+    caixaInfo.dataset.botao = botao.id;
+
+    if (!telaMobile.matches) {
+      caixaInfo.style.left = `${retangulo.right + 10}px`;
+    } else {
+      caixaInfo.style.left = `${retangulo.left - caixaInfo.offsetWidth - 10}px`;
+    }
+
+
+    caixaInfo.style.top = `${retangulo.top}px`;
+  });
+});
+
+document.addEventListener("click", e => {
+  if (!e.target.closest(".infoBotao") &&
+    !e.target.closest(".caixaInfo")) {
+    caixaInfo.classList.remove("visivel");
+  }
+});
 
 
 
