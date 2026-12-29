@@ -33,6 +33,7 @@
             --cor-artico-aceso: #6BCEFF;
             --cor-fundo-principal: #0f0f0f;
             --cor-fundo-secundario: #1D1D1D;
+            --cor-inativo: #535353;
         }
 
         body {
@@ -335,18 +336,18 @@
             display: none;
             position: fixed;
             z-index: 1000;
+            box-sizing: border-box;
             box-shadow: 0 4px 12px rgb(0 0 0 / 40%);
             border-radius: 8px;
             background: #1d1d1d;
             padding: 10px;
-            box-sizing: border-box;
             width: max-content;
             max-width: min(300px, calc(100vw - 16px));
             height: auto;
-            line-height: 1.25;
-            overflow-wrap: anywhere;
-            white-space: pre-line;
             color: white;
+            line-height: 1.25;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
         }
 
         .caixaInfo.visivel {
@@ -406,9 +407,118 @@
             background-color: var(--cor-artico-aceso);
         }
 
+        .divisorStatus {
+            flex: 0 0 10px;
+            border: solid var(--cor-subtitulo);
+            border-radius: 20px;
+            width: auto;
+            height: 10px;
+        }
+
+        .statusSecundarios {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .container_defesa {
+            width: 100%;
+            display: grid;
+            grid-template-rows: auto auto;
+            grid-template-columns: max-content max-content;
+
+            grid-template-areas: "esquerda topo"
+                "esquerda baixo";
+
+            align-items: center;
+            gap: 16px;
+            min-width: unset;
+        }
+
+        .containerIconeDefesa {
+            position: relative;
+            display: flex;
+            grid-area: esquerda;
+        }
+
+        #totalDefesa {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            padding: 0;
+            width: 40px;
+            font-size: 40px;
+            left: 50%;
+            top: 50%;
+            color: white;
+        }
+
+        .iconeDefesa {
+
+            flex: 0 0 90px;
+            background-color: white;
+            aspect-ratio: 1/1;
+            width: 90px;
+            height: auto;
+
+            -webkit-mask-image: url(assets/fichas/escudo-sem-interior.svg);
+            mask-image: url(assets/fichas/escudo-sem-interior.svg);
+
+            -webkit-mask-size: contain;
+            mask-size: contain;
+
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+        }
+
+
+
+        .labelDefesa {
+            grid-area: topo;
+        }
+
+        .container_valoresDef {
+            display: flex;
+            flex-direction: column;
+            flex-wrap: nowrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .valoresDefesa {
+            display: flex;
+            grid-area: baixo;
+            gap: 10px;
+        }
+
+        #vlrDefBase+span,
+        #vlrDefBase {
+            color: var(--cor-inativo);
+        }
+
+        .iconeAdicao {
+            font-size: 35px;
+        }
+
+        .inputsDef {
+            height: 25px;
+            color: white;
+            font-size: 20px;
+        }
+
+
 
 
         .container_atributos {
+            display: flex;
+            position: relative;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            caret-color: transparent;
+        }
+
+        .container_imagem_atributos {
             display: flex;
             position: relative;
             justify-content: center;
@@ -500,7 +610,7 @@
             flex: 0 0 10px;
             border: solid var(--cor-principal);
             border-radius: 20px;
-            width: 100%;
+            width: auto;
             height: 10px;
         }
 
@@ -611,7 +721,41 @@
                     </div>
 
                 </div>
-                <div class="statusSecundarios"></div>
+                <div class="divisorStatus"></div>
+                <div class="statusSecundarios">
+                    <div class="container_defesa">
+                        <div class="containerIconeDefesa">
+                            <span id="totalDefesa">10</span>
+                            <div class="iconeDefesa">
+                            </div>
+                        </div>
+                        <span class="labelsHexarticos labelDefesa">Defesa</span>
+                        <div class="valoresDefesa">
+                            <div class="container_valoresDef">
+                                <span id="defBase" class="inputsHexarticos inputsDef">10</span>
+                                <span>Base</span>
+                            </div>
+                            <span class="iconeAdicao">+</span>
+                            <div class="container_valoresDef">
+                                <input type="number" class="inputsHexarticos inputsDef" id="defEquip" placeholder="0">
+                                <span>Equip.</span>
+                            </div>
+                            <span class="iconeAdicao">+</span>
+                            <div class="container_valoresDef">
+                                <input type="number" id="defOutros" class="inputsHexarticos inputsDef" placeholder="0">
+                                <span>Outros</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="container_deslocamento">
+                        <div class="iconeMovimento"></div>
+                        <div class="iconeColchetes">
+                        </div>
+
+                        <input type="number" class="inputsHexarticos" id="valorMovimento">
+                    </div>
+                </div>
                 <div class="container_resist"></div>
             </div>
 
@@ -621,16 +765,19 @@
 
 
         <div id="idLadoB" class="ladoB">
-
             <div class="container_atributos">
-                <div class="inputs-atributos">
-                    <input type="number" name="attr-agi" id="attr-agi" class="attr">
-                    <input type="number" name="attr-for" id="attr-for" class="attr">
-                    <input type="number" name="attr-int" id="attr-int" class="attr">
-                    <input type="number" name="attr-pre" id="attr-pre" class="attr">
-                    <input type="number" name="attr-vig" id="attr-vig" class="attr">
+                <span class="labelsHexarticos">Atributos</span>
+                <div class="container_imagem_atributos">
+
+                    <div class="inputs-atributos">
+                        <input type="number" name="attr-agi" id="attr-agi" class="attr">
+                        <input type="number" name="attr-for" id="attr-for" class="attr">
+                        <input type="number" name="attr-int" id="attr-int" class="attr">
+                        <input type="number" name="attr-pre" id="attr-pre" class="attr">
+                        <input type="number" name="attr-vig" id="attr-vig" class="attr">
+                    </div>
+                    <img src="./assets/fichas/hexatributos 1.png" alt="">
                 </div>
-                <img src="./assets/fichas/hexatributos 1.png" alt="">
             </div>
         </div>
 

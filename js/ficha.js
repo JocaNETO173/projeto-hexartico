@@ -100,6 +100,8 @@ const pdAtual = document.getElementById("pdAtual");
 const pdMax = document.getElementById("pdMax");
 const contArtico = document.getElementById("contArtico");
 
+
+
 const retratoPersona = document.getElementById("retrato_personagem");
 const campoNivel = document.getElementById("campoNivel")
 const campoNex = document.getElementById("inputNex");
@@ -304,6 +306,31 @@ document.addEventListener("click", e => {
   }
 });
 
+const totalDefesa = document.getElementById("totalDefesa");
+const defBase = document.getElementById("defBase");
+const defEquip = document.getElementById("defEquip");
+const defOutros = document.getElementById("defOutros");
+
+function calcularDefesa() {
+
+  const vlrDefBase = fichaMock.defesa.base;
+  const vlrDefEquip = fichaMock.defesa.equip;
+  const vlrDefOutros = fichaMock.defesa.outros;
+
+  let vlrTotalDefesa = (vlrDefBase + vlrDefEquip + vlrDefOutros);
+
+  totalDefesa.innerText = vlrTotalDefesa;
+  defBase.innerText = fichaMock.defesa.base;
+  defEquip.value = fichaMock.defesa.equip;
+  defOutros.value = fichaMock.defesa.outros;
+
+};
+
+const inputsDef = document.querySelector('.inputsDef');
+inputsDef.addEventListener('input', () => {
+  calcularDefesa();
+});
+
 
 
 
@@ -317,6 +344,8 @@ function renderizarFicha() {
   pvAtual.value = fichaMock.recursos.pv.atual;
   pdMax.value = fichaMock.recursos.pd.maximo;
   pdAtual.value = fichaMock.recursos.pd.atual;
+
+
 
   campoCodinome.innerText = fichaMock.codinome.toUpperCase().trim();
   campoNome.innerText = fichaMock.identidade.nome;
@@ -336,6 +365,7 @@ function renderizarFicha() {
   regrasNivel();
   renderizarContadorArtico();
   configurarContadorArtico();
+  calcularDefesa()
 }
 
 renderizarFicha();
