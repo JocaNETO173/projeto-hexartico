@@ -40,7 +40,7 @@ const fichaMock = {
     "metros": 9
   },
   "resistencias": [
-    { "tipo": "Frio", "valor": 5 }
+    { "id": 0, "tipo": "Frio", "valor": 5 }
   ],
   "atributos": {
     "AGI": 0,
@@ -99,6 +99,7 @@ const pvMax = document.getElementById("pvMax");
 const pdAtual = document.getElementById("pdAtual");
 const pdMax = document.getElementById("pdMax");
 const contArtico = document.getElementById("contArtico");
+const deslocamento = document.getElementById("deslocAtual");
 
 
 
@@ -331,8 +332,102 @@ inputsDef.addEventListener('input', () => {
   calcularDefesa();
 });
 
+const listaResist = document.getElementById("listaResist");
+const resists = fichaMock.resistencias;
+let proximoIdResist = resists.reduce((maiorId, resist) => {
+  return Math.max(maiorId, Number(resist.id) || 0);
+}, -1) + 1;
 
+function renderizarResist() {
+  listaResist.textContent = "";
 
+  resists.forEach(resist => {
+    const linhaResist = document.createElement("div");
+    linhaResist.dataset.resistId = resist.id;
+
+    const botaoExcluir = document.createElement("button");
+    botaoExcluir.type = "button";
+    botaoExcluir.dataset.action = "deletar-resist";
+    botaoExcluir.textContent = "X";
+
+    const campoTipo = document.createElement("input");
+    campoTipo.type = "text";
+    campoTipo.name = "tipoResist";
+    campoTipo.className = "inputsHexarticos";
+    campoTipo.dataset.campoResist = "tipo";
+    campoTipo.value = resist.tipo;
+
+    const campoValor = document.createElement("input");
+    campoValor.type = "number";
+    campoValor.name = "valorResist";
+    campoValor.className = "inputsHexarticos";
+    campoValor.dataset.campoResist = "valor";
+    campoValor.value = resist.valor;
+
+    linhaResist.append(botaoExcluir, campoTipo, campoValor);
+    listaResist.append(linhaResist);
+  });
+}
+
+function addResist() {
+  resists.push({
+    id: proximoIdResist++,
+    tipo: "Resistência",
+    valor: 0
+  });
+
+  renderizarResist();
+}
+
+document.getElementById("btnAddResist").addEventListener("click", addResist);
+
+listaResist.addEventListener("click", event => {
+  if (!(event.target instanceof Element)) {
+    return;
+  }
+
+  const botaoExcluir = event.target.closest('[data-action="deletar-resist"]');
+  if (!botaoExcluir) {
+    return;
+  }
+
+  const linhaResist = botaoExcluir.closest("[data-resist-id]");
+  if (!linhaResist) {
+    return;
+  }
+
+  const idResist = Number(linhaResist.dataset.resistId);
+  const indiceResist = resists.findIndex(resist => Number(resist.id) === idResist);
+
+  if (indiceResist !== -1) {
+    resists.splice(indiceResist, 1);
+    renderizarResist();
+  }
+});
+
+listaResist.addEventListener("input", event => {
+  if (!(event.target instanceof HTMLInputElement)) {
+    return;
+  }
+
+  const campo = event.target.dataset.campoResist;
+  const linhaResist = event.target.closest("[data-resist-id]");
+  if (!linhaResist) {
+    return;
+  }
+
+  const resist = resists.find(item => Number(item.id) === Number(linhaResist.dataset.resistId));
+
+  if (!resist) {
+    return;
+  }
+
+  if (campo === "tipo") {
+    resist.tipo = event.target.value;
+  } else if (campo === "valor" && event.target.value !== "") {
+    resist.valor = Number(event.target.value);
+  }
+});
 
 function renderizarFicha() {
 
@@ -344,6 +439,8 @@ function renderizarFicha() {
   pvAtual.value = fichaMock.recursos.pv.atual;
   pdMax.value = fichaMock.recursos.pd.maximo;
   pdAtual.value = fichaMock.recursos.pd.atual;
+
+  deslocamento.value = fichaMock.deslocamento.metros;
 
 
 
@@ -366,6 +463,7 @@ function renderizarFicha() {
   renderizarContadorArtico();
   configurarContadorArtico();
   calcularDefesa()
+  renderizarResist()
 }
 
 renderizarFicha();

@@ -34,6 +34,8 @@
             --cor-fundo-principal: #0f0f0f;
             --cor-fundo-secundario: #1D1D1D;
             --cor-inativo: #535353;
+            --cor-borda-resist: #2B2B2B;
+            --cor-deletar-resist: #B15151;
         }
 
         body {
@@ -419,38 +421,40 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
+            gap: 10px;
         }
 
         .container_defesa {
-            width: 100%;
             display: grid;
             grid-template-rows: auto auto;
             grid-template-columns: max-content max-content;
 
-            grid-template-areas: "esquerda topo"
+            grid-template-areas:
+                "esquerda topo"
                 "esquerda baixo";
 
             align-items: center;
             gap: 16px;
+            width: max-content;
             min-width: unset;
         }
 
         .containerIconeDefesa {
-            position: relative;
             display: flex;
+            position: relative;
             grid-area: esquerda;
         }
 
         #totalDefesa {
             position: absolute;
+            top: 50%;
+            left: 50%;
             transform: translate(-50%, -50%);
             z-index: 1;
             padding: 0;
             width: 40px;
-            font-size: 40px;
-            left: 50%;
-            top: 50%;
             color: white;
+            font-size: 40px;
         }
 
         .iconeDefesa {
@@ -480,7 +484,6 @@
         .container_valoresDef {
             display: flex;
             flex-direction: column;
-            flex-wrap: nowrap;
             justify-content: center;
             align-items: center;
         }
@@ -491,8 +494,8 @@
             gap: 10px;
         }
 
-        #vlrDefBase+span,
-        #vlrDefBase {
+        #defBase+span,
+        #defBase {
             color: var(--cor-inativo);
         }
 
@@ -504,6 +507,154 @@
             height: 25px;
             color: white;
             font-size: 20px;
+        }
+
+        .container_deslocamento {
+            display: grid;
+            grid-template-rows: auto auto;
+            grid-template-columns: max-content max-content max-content;
+            grid-template-areas:
+                "p1 p2 p3"
+                "n1 p4 n2"
+            ;
+            align-content: center;
+            align-items: center;
+            width: max-content;
+        }
+
+        .iconeMovimento {
+            grid-area: p1;
+            flex: 0 0 90px;
+            background-color: white;
+            aspect-ratio: 1/1;
+            width: 90px;
+            height: auto;
+
+            -webkit-mask-image: url(assets/fichas/run-svgrepo-com.svg);
+            mask-image: url(assets/fichas/run-svgrepo-com.svg);
+
+            -webkit-mask-size: contain;
+            mask-size: contain;
+
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+        }
+
+        #deslocAtual {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            padding: 0;
+            width: 40px;
+            color: white;
+            font-size: 40px;
+        }
+
+        .containerIconeColchetes {
+            display: flex;
+            position: relative;
+            grid-area: p2;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .iconeColchetes {
+            flex: 0 0 90px;
+            background-color: white;
+            aspect-ratio: 1/1;
+            width: 90px;
+            height: auto;
+
+            -webkit-mask-image: url(assets/fichas/bracket-svgrepo-com.svg);
+            mask-image: url(assets/fichas/bracket-svgrepo-com.svg);
+
+            -webkit-mask-size: contain;
+            mask-size: contain;
+
+            -webkit-mask-repeat: no-repeat;
+            mask-repeat: no-repeat;
+        }
+
+        .labelDesloc {
+            grid-area: p4;
+            font-size: 15px;
+        }
+
+        .labelUnidade {
+            grid-area: p3;
+            color: var(--cor-titulo);
+            font-size: 25px;
+        }
+
+        .container_resist {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #btnAddResist {
+            cursor: pointer;
+            border: solid var(--cor-borda-resist);
+            border-radius: 10px;
+            background-color: var(--cor-fundo-secundario);
+            padding: 5px;
+            color: var(--cor-subtitulo);
+            font-family: "New Rocker";
+        }
+
+        #listaResist {
+            display: flex;
+            flex-wrap: wrap;
+            align-content: center;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            width: auto;
+            height: max-content;
+        }
+
+        #listaResist>div {
+            display: flex;
+            gap: 5px;
+            border: dashed var(--cor-borda-resist);
+            border-radius: 10px;
+            background-color: var(--cor-fundo-secundario);
+            padding: 5px;
+            width: fit-content;
+        }
+
+        #listaResist>div>button {
+            cursor: pointer;
+            border: none;
+            background-color: transparent;
+            color: var(--cor-deletar-resist);
+            font-size: 15px;
+            font-family: "New Rocker";
+        }
+
+        [name="tipoResist"] {
+            aspect-ratio: unset;
+            width: auto;
+            height: auto;
+            field-sizing: content;
+            color: var(--cor-subtitulo);
+            font-size: 25px;
+
+        }
+
+        [name="valorResist"] {
+            border-left: solid var(--cor-borda-resist);
+            aspect-ratio: unset;
+            width: 50px;
+            height: auto;
+            color: var(--cor-subtitulo);
+            font-size: 25px;
+
         }
 
 
@@ -750,14 +901,28 @@
 
                     <div class="container_deslocamento">
                         <div class="iconeMovimento"></div>
-                        <div class="iconeColchetes">
+                        <div class="containerIconeColchetes">
+                            <input type="number" id="deslocAtual" class="inputsHexarticos" placeholder="9">
+                            <div class="iconeColchetes"></div>
                         </div>
+                        <span class="labelsHexarticos labelDesloc">Deslocamento</span>
+                        <span class="labelUnidade">metros</span>
 
-                        <input type="number" class="inputsHexarticos" id="valorMovimento">
                     </div>
+
+                    <input type="number" class="inputsHexarticos" id="valorMovimento">
+
                 </div>
-                <div class="container_resist"></div>
             </div>
+            <div class="divisorStatus"></div>
+            <div class="container_resist">
+                <span class="labelsHexarticos labelResist">Resistências</span>
+                <button id="btnAddResist" type="button">+ Adicionar Resistência</button>
+                <div id="listaResist">
+
+                </div>
+            </div>
+        </div>
 
         </div>
 
