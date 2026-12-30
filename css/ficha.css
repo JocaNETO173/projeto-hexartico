@@ -1,0 +1,790 @@
+html {
+    transform: scale(0.8);
+}
+
+:root {
+    --cor-principal: #911F1F;
+    --cor-fundo: #0c0c0c;
+    --cor-titulo: #e0e0e0;
+    --cor-subtitulo: #8c8c8c;
+    --cor-vida: #ed2e2e;
+    --cor-determinacao: #79b8ff;
+    --cor-condicao-vital: #861414;
+    --cor-condicao-mental: #3a6799;
+    --cor-botoes-status: #b4b196;
+    --cor-nome-status: #cdcdcd;
+    --cor-sigla-status: #ffffff;
+    --cor-artico-apagado: #223640;
+    --cor-artico-aceso: #6BCEFF;
+    --cor-fundo-principal: #0f0f0f;
+    --cor-fundo-secundario: #1D1D1D;
+    --cor-inativo: #535353;
+    --cor-borda-resist: #2B2B2B;
+    --cor-deletar-resist: #B15151;
+    --cor-borda-pericia: #401818;
+    --cor-borda-filtro-todas: #8C0A0A;
+    --cor-borda-filtro-treinadas: #A7750A;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    box-sizing: border-box;
+    margin: 0;
+    background-color: var(--cor-fundo);
+    width: 100%;
+    min-height: 100dvh;
+    color: var(--cor-nome-status);
+    font-family: "New Rocker";
+}
+
+.abaSelecao {
+
+    display: flex;
+    position: sticky;
+    bottom: 30px;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    backdrop-filter: blur(10px);
+    box-sizing: border-box;
+    border: solid var(--cor-principal);
+    border-radius: 60px;
+
+    background-color: rgb(255 255 255 / 0.2);
+    padding: 5px 20px;
+    width: fit-content;
+    height: 80px;
+    overflow: hidden;
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.wrapper-icone {
+    display: inline-block;
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.aba-icone {
+    flex: 0 0 40px;
+    mask-position: center;
+
+
+    mask-size: contain;
+    mask-repeat: no-repeat;
+
+    cursor: pointer;
+    background-color: white;
+    width: 40px;
+    height: 40px;
+}
+
+.wrapper-icone:hover {
+    transform: scale(1.5);
+    filter: drop-shadow(0 0 3px white);
+
+}
+
+#icone-atributos {
+    display: none;
+}
+
+
+#icone-personagem>div {
+    mask-image: url(/assets/fichas/person-svgrepo-com.svg);
+}
+
+#icone-atributos>div {
+    mask-image: url(/assets/fichas/hexatributos.svg);
+}
+
+#icone-pericias>div {
+    transform: scale(1.5);
+    mask-image: url(/assets/fichas/skill-entity-svgrepo-com.svg);
+}
+
+#icone-poderes>div {
+    transform: scale(1.2);
+    mask-image: url(/assets/fichas/cumulative-power-generation-svgrepo-com.svg);
+}
+
+#icone-lore>div {
+    transform: scale(1.2);
+    mask-image: url(/assets/fichas/book-svgrepo-com.svg);
+}
+
+.secaoPrincipal {
+
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    box-sizing: border-box;
+    outline: 5px solid var(--cor-principal);
+    border-radius: 20px;
+    background-color: var(--cor-fundo-principal);
+    padding: 20px;
+    width: min(calc(100vw - 16px), 150dvh, 1200px);
+    max-width: 1200px;
+    height: auto;
+}
+
+.labelsHexarticos {
+    font-weight: bold;
+    font-size: 40px;
+}
+
+.inputsHexarticos {
+    box-sizing: border-box;
+    border: none;
+    background-color: transparent;
+    padding: 0;
+    aspect-ratio: 1/1;
+    width: 50px;
+    height: 50px;
+    font-size: 40px;
+    line-height: 1;
+    font-family: "New Rocker";
+    text-align: center;
+}
+
+.container_personagem {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.container_retrato {
+    flex: 1;
+    aspect-ratio: 1/1;
+    width: 100%;
+    max-width: 300px;
+    overflow: hidden;
+}
+
+#retrato_personagem {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.container_info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px;
+}
+
+.container_codinome {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.container_identificacao {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: center;
+}
+
+.rotuloGrande {
+    color: var(--cor-titulo);
+    font-size: 45px;
+}
+
+.rotuloMenor {
+    color: var(--cor-subtitulo);
+    font-size: 25px;
+}
+
+.container_progressao {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.container_nivel {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.circuloNivel {
+    display: flex;
+    flex: 0 0 60px;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background-color: var(--cor-fundo-secundario);
+    aspect-ratio: 1/1;
+    width: 60px;
+    height: 60px;
+    overflow: hidden;
+}
+
+#campoNivel {
+    color: #FFF;
+}
+
+.container_nex {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.nex-campo {
+    display: flex;
+    flex: 0 0 80px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    background-color: var(--cor-fundo-secundario);
+    width: 80px;
+    max-width: 500px;
+    height: 50px;
+}
+
+#inputNex {
+    color: #FFF;
+    text-align: center;
+}
+
+.nex-campo span {
+    position: relative;
+    right: 10px;
+    pointer-events: none;
+    font-size: 30px;
+}
+
+.statusPrincipais {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.container_status {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.pontosDeVida {
+    color: var(--cor-vida);
+    text-align: center;
+}
+
+.pontosDeDet {
+    color: var(--cor-determinacao);
+    text-align: center;
+}
+
+.container_artico {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.titleArtico {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 5px;
+}
+
+.infoBotao {
+    flex: 0 0 35px;
+    -webkit-mask-image: url(/assets/fichas/filled-info-svgrepo-com.svg);
+    mask-image: url(/assets/fichas/filled-info-svgrepo-com.svg);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    cursor: pointer;
+    background-color: white;
+    width: auto;
+
+    height: 35px;
+}
+
+.caixaInfo {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    box-sizing: border-box;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 40%);
+    border-radius: 8px;
+    background: #1d1d1d;
+    padding: 10px;
+    width: max-content;
+    max-width: min(300px, calc(100vw - 16px));
+    height: auto;
+    color: white;
+    line-height: 1.25;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.caixaInfo.visivel {
+    display: block;
+}
+
+
+
+.container_contadores {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
+}
+
+.icone-floco {
+    flex: 0 0 40px;
+
+    -webkit-mask-image: url(/assets/fichas/snowflake-svgrepo-com.svg);
+    mask-image: url(/assets/fichas/snowflake-svgrepo-com.svg);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+
+
+    cursor: pointer;
+
+    background: var(--cor-artico-apagado);
+
+    aspect-ratio: 1/1;
+    width: 40px;
+    height: auto;
+}
+
+.wrapper-floco {
+    display: inline-block;
+    transition: background-color 0.2s ease, transform 0.1s ease, filter 0.3s ease;
+}
+
+.wrapper-floco.ativo {
+    filter: drop-shadow(0 0 5px var(--cor-artico-aceso));
+}
+
+.wrapper-floco.ativo .icone-floco {
+    background-color: var(--cor-artico-aceso);
+}
+
+.wrapper-floco.hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 5px var(--cor-artico-aceso));
+}
+
+.wrapper-floco.hover .icone-floco {
+    background-color: var(--cor-artico-aceso);
+}
+
+.divisorStatus {
+    flex: 0 0 10px;
+    border: solid var(--cor-subtitulo);
+    border-radius: 20px;
+    width: auto;
+    height: 10px;
+}
+
+.statusSecundarios {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.container_defesa {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-template-columns: max-content max-content;
+
+    grid-template-areas:
+        "esquerda topo"
+        "esquerda baixo";
+
+    align-items: center;
+    gap: 16px;
+    width: max-content;
+    min-width: unset;
+}
+
+.containerIconeDefesa {
+    display: flex;
+    position: relative;
+    grid-area: esquerda;
+}
+
+#totalDefesa {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    padding: 0;
+    width: 40px;
+    color: white;
+    font-size: 40px;
+}
+
+.iconeDefesa {
+
+    flex: 0 0 90px;
+    background-color: white;
+    aspect-ratio: 1/1;
+    width: 90px;
+    height: auto;
+
+    -webkit-mask-image: url(/assets/fichas/escudo-sem-interior.svg);
+    mask-image: url(/assets/fichas/escudo-sem-interior.svg);
+
+    -webkit-mask-size: contain;
+    mask-size: contain;
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+
+
+.labelDefesa {
+    grid-area: topo;
+}
+
+.container_valoresDef {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.valoresDefesa {
+    display: flex;
+    grid-area: baixo;
+    gap: 10px;
+}
+
+#defBase+span,
+#defBase {
+    color: var(--cor-inativo);
+}
+
+.iconeAdicao {
+    font-size: 35px;
+}
+
+.inputsDef {
+    height: 25px;
+    color: white;
+    font-size: 20px;
+}
+
+.container_deslocamento {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-template-columns: max-content max-content max-content;
+    grid-template-areas:
+        "p1 p2 p3"
+        "n1 p4 n2"
+    ;
+    align-content: center;
+    align-items: center;
+    width: max-content;
+}
+
+.iconeMovimento {
+    grid-area: p1;
+    flex: 0 0 90px;
+    background-color: white;
+    aspect-ratio: 1/1;
+    width: 90px;
+    height: auto;
+
+    -webkit-mask-image: url(/assets/fichas/run-svgrepo-com.svg);
+    mask-image: url(/assets/fichas/run-svgrepo-com.svg);
+
+    -webkit-mask-size: contain;
+    mask-size: contain;
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+#deslocAtual {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    padding: 0;
+    width: 40px;
+    color: white;
+    font-size: 40px;
+}
+
+.containerIconeColchetes {
+    display: flex;
+    position: relative;
+    grid-area: p2;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.iconeColchetes {
+    flex: 0 0 90px;
+    background-color: white;
+    aspect-ratio: 1/1;
+    width: 90px;
+    height: auto;
+
+    -webkit-mask-image: url(/assets/fichas/bracket-svgrepo-com.svg);
+    mask-image: url(/assets/fichas/bracket-svgrepo-com.svg);
+
+    -webkit-mask-size: contain;
+    mask-size: contain;
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+.labelDesloc {
+    grid-area: p4;
+    font-size: 15px;
+}
+
+.labelUnidade {
+    grid-area: p3;
+    color: var(--cor-titulo);
+    font-size: 25px;
+}
+
+.container_resist {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+#btnAddResist {
+    cursor: pointer;
+    border: solid var(--cor-borda-resist);
+    border-radius: 10px;
+    background-color: var(--cor-fundo-secundario);
+    padding: 5px;
+    color: var(--cor-subtitulo);
+    font-family: "New Rocker";
+}
+
+#listaResist {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: auto;
+    height: max-content;
+}
+
+#listaResist>div {
+    display: flex;
+    gap: 5px;
+    border: dashed var(--cor-borda-resist);
+    border-radius: 10px;
+    background-color: var(--cor-fundo-secundario);
+    padding: 5px;
+    width: fit-content;
+}
+
+#listaResist>div>button {
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    color: var(--cor-deletar-resist);
+    font-size: 15px;
+    font-family: "New Rocker";
+}
+
+[name="tipoResist"] {
+    aspect-ratio: unset;
+    width: auto;
+    height: auto;
+    field-sizing: content;
+    color: var(--cor-subtitulo);
+    font-size: 25px;
+
+}
+
+[name="valorResist"] {
+    border-left: solid var(--cor-borda-resist);
+    aspect-ratio: unset;
+    width: 50px;
+    height: auto;
+    color: var(--cor-subtitulo);
+    font-size: 25px;
+
+}
+
+
+
+
+.container_atributos {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    caret-color: transparent;
+}
+
+.container_imagem_atributos {
+    display: flex;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    caret-color: transparent;
+}
+
+.container_atributos img {
+    width: 462px;
+    height: 420px;
+    caret-color: transparent;
+}
+
+.inputs-atributos {
+    position: absolute;
+    z-index: 1;
+    width: 420px;
+    height: 420px;
+    caret-color: white;
+
+}
+
+.inputs-atributos .attr {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    border: none;
+    background-color: transparent;
+    padding: 0;
+    width: 40px;
+    color: white;
+    font-size: 40px;
+    font-family: "New Rocker";
+    text-align: center;
+}
+
+#attr-agi {
+    top: 83px;
+    left: 209px;
+}
+
+#attr-for {
+    top: 163px;
+    left: 100px;
+}
+
+#attr-int {
+    top: 163px;
+    left: 322px;
+}
+
+#attr-pre {
+    top: 295px;
+    left: 131px;
+}
+
+#attr-vig {
+    top: 295px;
+    left: 287px;
+}
+
+#idLadoA {
+    display: flex;
+}
+
+.ladoA {
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#idLadoB {
+    display: flex;
+}
+
+.ladoB {
+    justify-content: center;
+    align-items: center;
+}
+
+.divisorAB {
+    flex: 0 0 3px;
+    border-radius: 20px;
+    background-color: var(--cor-principal);
+    width: 3px;
+    height: auto;
+}
+
+.divisorLadoA {
+    flex: 0 0 10px;
+    border: solid var(--cor-principal);
+    border-radius: 20px;
+    width: auto;
+    height: 10px;
+}
+
+#idLadoPericia {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.titlePericia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Parada pra tirar as setinhas que aparece em um input number */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Outra parada pra tirar aquela caixinha laranja que fica ao redor dos inputs */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+}
